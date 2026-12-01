@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title description">
+  <title id="title">Item detail</title>
+  <desc id="description">Paper Comet Labs assessment. Choose a link from the two options in paste order. The status selector offers Applied, Invite, Scheduled, Done, Offer, Rejected and Clear status. Prep note is blank.</desc>
+  <style>
+    text { font-family: Roboto, Arial, sans-serif; fill: #242329; }
+    .title { font-size: 20px; font-weight: 600; }
+    .heading { font-size: 16px; font-weight: 600; }
+    .body { font-size: 14px; }
+    .label { font-size: 14px; font-weight: 600; }
+    .helper { font-size: 14px; fill: #4d4954; }
+    .accent { fill: #4e467a; }
+    .on-accent { fill: #fff; }
+  </style>
+  <rect width="390" height="844" fill="#faf9fc"/>
+  <rect width="390" height="64" fill="#efedf2"/>
+  <g aria-label="Back"><rect x="4" y="8" width="48" height="48" fill="transparent"/><path d="M35 32H20m7-7-7 7 7 7" fill="none" stroke="#242329" stroke-width="2"/></g>
+  <rect x="16" y="220" width="358" height="48" rx="4" fill="none" stroke="#746f7b"/>
+  <rect x="16" y="302" width="358" height="44" rx="8" fill="#e9e4f7" stroke="none"/>
+  <rect x="16" y="350" width="358" height="44" rx="8" fill="#e9e4f7" stroke="none"/>
+  <rect x="16" y="451" width="358" height="121" rx="8" fill="#efedf2" stroke="none"/>
+  <rect x="16" y="606" width="358" height="86" rx="4" fill="none" stroke="#746f7b"/>
+  <rect x="26" y="595" width="84" height="21" rx="0" fill="#faf9fc" stroke="none"/>
+  <rect x="16" y="707" width="358" height="48" rx="24" fill="#4e467a" stroke="none"/>
+  <rect x="16" y="769" width="358" height="48" rx="24" fill="none" stroke="#746f7b"/>
+  <path d="m343 241 6 6 6-6" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <text x="56" y="40" class="title">Item detail</text>
+  <text x="16" y="91" class="heading">Paper Comet Labs</text>
+  <text x="320" y="91" class="helper">parser</text>
+  <text x="16" y="114" class="helper">Role · Missing</text>
+  <text x="16" y="140" class="helper">Event time · Missing</text>
+  <text x="16" y="163" class="body">Deadline · 20 May 2031, 18:00 IST</text>
+  <text x="320" y="163" class="helper">parser</text>
+  <text x="16" y="185" class="body">Channel · Indeed</text>
+  <text x="320" y="185" class="helper">parser</text>
+  <text x="16" y="207" class="body">Type · Assessment</text>
+  <text x="320" y="207" class="helper">parser</text>
+  <text x="28" y="250" class="label">Status · Missing</text>
+  <text x="16" y="289" class="heading">Link · Needs confirmation</text>
+  <text x="54" y="329" class="body">https://alpha.example/assessment</text>
+  <text x="54" y="377" class="body">https://beta.example/assessment</text>
+  <text x="16" y="413" class="helper">Confirmed choices use source “user”.</text>
+  <text x="16" y="441" class="heading">Original paste</text>
+  <text x="32" y="612" class="label">Prep note</text>
+  <text x="144" y="738" class="label on-accent">Save prep note</text>
+  <text x="156" y="800" class="label accent">Delete item</text>
+  <text x="28" y="474" class="body" xml:space="preserve"><tspan x="28" dy="0">Channel: Indeed. Company: Paper Comet Labs. </tspan><tspan x="28" dy="20">Assessment submission deadline: </tspan><tspan x="28" dy="20">2031-05-20T18:00:00+05:30. Links: </tspan><tspan x="28" dy="20">https://alpha.example/assessment and </tspan><tspan x="28" dy="20">https://beta.example/assessment.</tspan></text>
+  <circle cx="36" cy="324" r="8" fill="none" stroke="#4e467a" stroke-width="1.5"/>
+  <circle cx="36" cy="372" r="8" fill="none" stroke="#4e467a" stroke-width="1.5"/>
+</svg>

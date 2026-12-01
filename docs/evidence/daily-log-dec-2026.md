@@ -32,3 +32,10 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - **One fix carried to Day 2**: inventory's Settings "battery used last 24h" line conflicts with the design-plan §14 (M20) correction — last-24h battery use is not available to a normal app; the screen should link to system battery settings instead. Day 2 to reconcile.
 - **Note**: first Codex exec attempt died on a stdout pipe error before writing anything; re-run completed cleanly (exit 0). Session id + token usage were not reported by the CLI — recorded as unavailable in the evidence log.
 - **Next (Day 2, 2 Dec)**: layout work — navigation pattern, Today/Overdue/Done grouping, remaining four screen wireframes (Item detail, Needs a date, Settings, Onboarding); provider-gate decision for AI ingest is also due 2 Dec per the app plan.
+
+### 1 Dec — Design, day 2
+
+- Recorded the navigation, Timeline grouping, detail deletion and missing-field focus decisions in `docs/design/day-2-layout-decisions.md`. Finalised the Settings health, system battery link, data controls and thresholds, plus onboarding disclosure and completion paths. Listed unsourced UI strings for Day 3.
+- Wrote `item-detail.svg`, `needs-a-date.svg`, `settings.svg` and `onboarding.svg` in `docs/design/screens/`. XML and dimension checks passed for all four at 390×844. Compared the samples, candidate order and verbatim original paste against Stage 2. Verified protected pre-existing files by checksum.
+- AI ingest **HOLD**. The repo contains no recorded 48-hour provider demonstration. Manual paste and notification capture proceed; the formal 2 Dec gate decision stays scheduled.
+- The first run used a read-only sandbox and wrote no files. The resumed run wrote the seven Day 2 deliverables. Session 01a230a8-290c-7422-8db5-c78cdab2ff29; 33,065 tokens (first run); resumed-run usage not reported by the CLI.

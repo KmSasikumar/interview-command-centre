@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title description">
+  <title id="title">Settings</title>
+  <desc id="description">Listener state is Unknown when stale. Permission and battery optimisation values and health timestamps are blank until read. Saver is illustrated off and mobile data at its on default. AI controls are held design references.</desc>
+  <style>
+    text { font-family: Roboto, Arial, sans-serif; fill: #242329; }
+    .title { font-size: 20px; font-weight: 600; }
+    .heading { font-size: 16px; font-weight: 600; }
+    .body { font-size: 14px; }
+    .label { font-size: 14px; font-weight: 600; }
+    .helper { font-size: 14px; fill: #4d4954; }
+    .accent { fill: #4e467a; }
+    .on-accent { fill: #fff; }
+  </style>
+  <rect width="390" height="844" fill="#faf9fc"/>
+  <rect width="390" height="64" fill="#efedf2"/>
+  <g aria-label="Back"><rect x="4" y="8" width="48" height="48" fill="transparent"/><path d="M35 32H20m7-7-7 7 7 7" fill="none" stroke="#242329" stroke-width="2"/></g>
+  <rect x="322" y="377" width="52" height="28" rx="14" fill="#efedf2" stroke="#746f7b"/>
+  <rect x="322" y="420" width="52" height="28" rx="14" fill="#4e467a" stroke="none"/>
+  <rect x="16" y="683" width="358" height="128" rx="12" fill="#e9e4f7" stroke="none"/>
+  <rect x="28" y="732" width="160" height="48" rx="24" fill="none" stroke="#746f7b"/>
+  <rect x="194" y="732" width="168" height="48" rx="24" fill="none" stroke="#746f7b"/>
+  <path d="M16 219h358" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <path d="M16 340h358" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <path d="M16 532h358" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <path d="m352 352 6 6-6 6" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <path d="m352 550 6 6-6 6" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <path d="m352 598 6 6-6 6" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <path d="m352 646 6 6-6 6" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <text x="56" y="40" class="title">Settings</text>
+  <text x="16" y="90" class="heading">Notification capture</text>
+  <text x="16" y="116" class="label">Notification Access</text>
+  <text x="274" y="116" class="label accent">Open settings</text>
+  <text x="16" y="151" class="label">Battery optimisation</text>
+  <text x="274" y="151" class="label accent">Open settings</text>
+  <text x="16" y="186" class="label">Listener connection</text>
+  <text x="243" y="186" class="label accent">Reconnect listener</text>
+  <text x="16" y="206" class="helper">Unknown</text>
+  <text x="16" y="239" class="body">Last notification seen</text>
+  <text x="16" y="262" class="body">Last successful upload</text>
+  <text x="16" y="285" class="body">Last acknowledged heartbeat age</text>
+  <text x="16" y="308" class="body">Offline bounds</text>
+  <text x="16" y="329" class="helper">Last acknowledgement to next observation</text>
+  <text x="16" y="362" class="label accent">Open system battery settings</text>
+  <text x="16" y="396" class="label">Battery saver</text>
+  <text x="16" y="439" class="label">Upload on mobile data</text>
+  <text x="16" y="473" class="label">Quiet hours · 11 PM–7 AM</text>
+  <text x="16" y="493" class="helper">See Day 2 capture thresholds</text>
+  <text x="16" y="520" class="label">Reminder lead time · 24 hours</text>
+  <text x="16" y="561" class="label accent">Why was this imported?</text>
+  <text x="16" y="609" class="label accent">Export my data</text>
+  <text x="16" y="657" class="label accent">Delete my data</text>
+  <text x="28" y="711" class="heading">AI ingest · Held design</text>
+  <text x="43" y="762" class="label">Generate AI prompt</text>
+  <text x="214" y="762" class="label">Rotate ingest token</text>
+  <circle cx="336" cy="391" r="8" fill="#746f7b"/>
+  <circle cx="360" cy="434" r="10" fill="#fff"/>
+</svg>
