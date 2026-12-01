@@ -2,48 +2,60 @@
   <title id="title">Item detail</title>
   <desc id="description">Paper Comet Labs assessment. Choose a link from the two options in paste order. The status selector offers Applied, Invite, Scheduled, Done, Offer, Rejected and Clear status. Prep note is blank.</desc>
   <style>
-    text { font-family: Roboto, Arial, sans-serif; fill: #242329; }
-    .title { font-size: 20px; font-weight: 600; }
+    text { font-family: Roboto, Arial, sans-serif; fill: #1C1B1F; font-size: 14px; }
+    .title { font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
+    .headline { font-size: 24px; font-weight: 600; letter-spacing: -.5px; }
     .heading { font-size: 16px; font-weight: 600; }
-    .body { font-size: 14px; }
-    .label { font-size: 14px; font-weight: 600; }
-    .helper { font-size: 14px; fill: #4d4954; }
-    .accent { fill: #4e467a; }
-    .on-accent { fill: #fff; }
+    .label { font-weight: 500; }
+    .meta, .section { font-size: 12px; fill: #5F5B66; }
+    .section, .accent { font-weight: 600; }
+    .accent { fill: #4E467A; }
+    .on { fill: #FFFFFF; font-weight: 500; }
+    .error { fill: #B3261E; font-weight: 500; }
   </style>
-  <rect width="390" height="844" fill="#faf9fc"/>
-  <rect width="390" height="64" fill="#efedf2"/>
-  <g aria-label="Back"><rect x="4" y="8" width="48" height="48" fill="transparent"/><path d="M35 32H20m7-7-7 7 7 7" fill="none" stroke="#242329" stroke-width="2"/></g>
-  <rect x="16" y="220" width="358" height="48" rx="4" fill="none" stroke="#746f7b"/>
-  <rect x="16" y="302" width="358" height="44" rx="8" fill="#e9e4f7" stroke="none"/>
-  <rect x="16" y="350" width="358" height="44" rx="8" fill="#e9e4f7" stroke="none"/>
-  <rect x="16" y="451" width="358" height="121" rx="8" fill="#efedf2" stroke="none"/>
-  <rect x="16" y="606" width="358" height="86" rx="4" fill="none" stroke="#746f7b"/>
-  <rect x="26" y="595" width="84" height="21" rx="0" fill="#faf9fc" stroke="none"/>
-  <rect x="16" y="707" width="358" height="48" rx="24" fill="#4e467a" stroke="none"/>
-  <rect x="16" y="769" width="358" height="48" rx="24" fill="none" stroke="#746f7b"/>
-  <path d="m343 241 6 6 6-6" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="390" height="844" rx="0" fill="#FAF9FC"/>
+  <path d="M0 64h390" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <g aria-label="Back">
+  <path d="M36 32H20m7-7-7 7 7 7" fill="none" stroke="#1C1B1F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
   <text x="56" y="40" class="title">Item detail</text>
-  <text x="16" y="91" class="heading">Paper Comet Labs</text>
-  <text x="320" y="91" class="helper">parser</text>
-  <text x="16" y="114" class="helper">Role · Missing</text>
-  <text x="16" y="140" class="helper">Event time · Missing</text>
-  <text x="16" y="163" class="body">Deadline · 20 May 2031, 18:00 IST</text>
-  <text x="320" y="163" class="helper">parser</text>
-  <text x="16" y="185" class="body">Channel · Indeed</text>
-  <text x="320" y="185" class="helper">parser</text>
-  <text x="16" y="207" class="body">Type · Assessment</text>
-  <text x="320" y="207" class="helper">parser</text>
-  <text x="28" y="250" class="label">Status · Missing</text>
-  <text x="16" y="289" class="heading">Link · Needs confirmation</text>
-  <text x="54" y="329" class="body">https://alpha.example/assessment</text>
-  <text x="54" y="377" class="body">https://beta.example/assessment</text>
-  <text x="16" y="413" class="helper">Confirmed choices use source “user”.</text>
-  <text x="16" y="441" class="heading">Original paste</text>
-  <text x="32" y="612" class="label">Prep note</text>
-  <text x="144" y="738" class="label on-accent">Save prep note</text>
-  <text x="156" y="800" class="label accent">Delete item</text>
-  <text x="28" y="474" class="body" xml:space="preserve"><tspan x="28" dy="0">Channel: Indeed. Company: Paper Comet Labs. </tspan><tspan x="28" dy="20">Assessment submission deadline: </tspan><tspan x="28" dy="20">2031-05-20T18:00:00+05:30. Links: </tspan><tspan x="28" dy="20">https://alpha.example/assessment and </tspan><tspan x="28" dy="20">https://beta.example/assessment.</tspan></text>
-  <circle cx="36" cy="324" r="8" fill="none" stroke="#4e467a" stroke-width="1.5"/>
-  <circle cx="36" cy="372" r="8" fill="none" stroke="#4e467a" stroke-width="1.5"/>
+  <rect x="16" y="83" width="358" height="249" rx="16" fill="#F1EFF4"/>
+  <rect x="16" y="80" width="358" height="249" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <rect x="16" y="96" width="3" height="217" rx="1.5" fill="#4E467A"/>
+  <text x="32" y="112" class="heading">Paper Comet Labs</text>
+  <rect x="274" y="94" width="84" height="30" rx="15" fill="#F1EFF4"/>
+  <circle cx="289" cy="109" r="3" fill="#5F5B66"/>
+  <text x="300" y="113" class="meta">Missing</text>
+  <text x="185" y="112" class="meta">parser</text>
+  <text x="32" y="138" class="meta">Role · Missing</text>
+  <path d="M32 153h326" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="177" class="meta">Event time · Missing</text>
+  <text x="32" y="205" class="body">Deadline · 20 May 2031, 18:00 IST</text>
+  <text x="358" y="205" class="meta" text-anchor="end">parser</text>
+  <text x="32" y="233" class="body">Channel · Indeed</text>
+  <text x="358" y="233" class="meta" text-anchor="end">parser</text>
+  <text x="32" y="261" class="body">Type · Assessment</text>
+  <text x="358" y="261" class="meta" text-anchor="end">parser</text>
+  <path d="M32 276h326" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <g aria-label="Status · Missing. Options: Applied, Invite, Scheduled, Done, Offer, Rejected and Clear status.">
+  <text x="32" y="306" class="label">Status · Missing</text>
+  <path d="M347 299l3 3 3-3" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="16" y="344" width="358" height="146" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <text x="32" y="372" class="heading">Link · Needs confirmation</text>
+  <circle cx="40" cy="399" r="7" fill="#FFFFFF" stroke="#5F5B66"/>
+  <text x="56" y="404" class="body">https://alpha.example/assessment</text>
+  <path d="M32 415h326" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="434" r="7" fill="#FFFFFF" stroke="#5F5B66"/>
+  <text x="56" y="439" class="body">https://beta.example/assessment</text>
+  <path d="M32 450h326" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="474" class="meta">Confirmed choices use source “user”.</text>
+  <rect x="16" y="506" width="358" height="148" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <text x="32" y="534" class="heading">Original paste</text>
+  <text x="32" y="559" class="meta" xml:space="preserve"><tspan x="32" dy="0">Channel: Indeed. Company: Paper Comet Labs. </tspan><tspan x="32" dy="17">Assessment submission deadline: </tspan><tspan x="32" dy="17">2031-05-20T18:00:00+05:30. Links: </tspan><tspan x="32" dy="17">https://alpha.example/assessment and </tspan><tspan x="32" dy="17">https://beta.example/assessment.</tspan></text>
+  <rect x="16" y="670" width="358" height="63" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <text x="32" y="696" class="label">Prep note</text>
+  <rect x="16" y="749" width="358" height="46" rx="23" fill="#4E467A"/>
+  <text x="195.0" y="777.0" class="on" text-anchor="middle">Save prep note</text>
+  <text x="195" y="823" class="error" text-anchor="middle">Delete item</text>
 </svg>

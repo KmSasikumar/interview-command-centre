@@ -39,3 +39,10 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - Wrote `item-detail.svg`, `needs-a-date.svg`, `settings.svg` and `onboarding.svg` in `docs/design/screens/`. XML and dimension checks passed for all four at 390×844. Compared the samples, candidate order and verbatim original paste against Stage 2. Verified protected pre-existing files by checksum.
 - AI ingest **HOLD**. The repo contains no recorded 48-hour provider demonstration. Manual paste and notification capture proceed; the formal 2 Dec gate decision stays scheduled.
 - The first run used a read-only sandbox and wrote no files. The resumed run wrote the seven Day 2 deliverables. Session 01a230a8-290c-7422-8db5-c78cdab2ff29; 33,065 tokens (first run); resumed-run usage not reported by the CLI.
+
+## 1 Dec — Design, day 3
+
+- Redrew all six 390×844 Material 3 wireframes using 21st.dev visual patterns. Timeline shows Overdue, 20 May 2031 and Undated. Today and Done are empty in the sample. The Overdue card has the only glow across the set.
+- Recorded the per-screen design decisions in [Day 3 redesign notes](../design/day-3-redesign-notes.md). Verified all six SVGs programmatically against the original labels and sample content, including the verbatim paste and disclosure.
+- Ran `npm test`. The docs-only scaffold has no package.json or npm test suite — no test suite exists, so no tests were run and none claimed passed.
+- Committed as `stage-2: redesign wireframes from 21st.dev reference` and pushed to remote main; remote HEAD verified after push.

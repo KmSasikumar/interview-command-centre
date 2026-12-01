@@ -1,64 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title description">
   <title id="title">Interview Command Centre Timeline</title>
-  <desc id="description">Android Material 3 light wireframe using Stage 2 fictional examples at 18:00 Asia/Kolkata on 19 May 2031. Overdue, upcoming and undated items appear in API order.</desc>
+  <desc id="description">Android Material 3 light wireframe using Stage 2 fictional examples at 18:00 Asia/Kolkata on 19 May 2031. Visible groups are Overdue, 20 May 2031 and Undated.</desc>
   <style>
-    text { font-family: Roboto, Arial, sans-serif; fill: #242329; }
-    .title { font-size: 20px; font-weight: 600; }
+    text { font-family: Roboto, Arial, sans-serif; fill: #1C1B1F; font-size: 14px; }
+    .title { font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
+    .headline { font-size: 24px; font-weight: 600; letter-spacing: -.5px; }
     .heading { font-size: 16px; font-weight: 600; }
-    .body { font-size: 14px; }
-    .label { font-size: 14px; font-weight: 600; }
-    .accent { fill: #4e467a; }
-    .on-accent { fill: #fff; }
+    .label { font-weight: 500; }
+    .meta, .section { font-size: 12px; fill: #5F5B66; }
+    .section, .accent { font-weight: 600; }
+    .accent { fill: #4E467A; }
+    .on { fill: #FFFFFF; font-weight: 500; }
+    .error { fill: #B3261E; font-weight: 500; }
   </style>
-  <rect width="390" height="844" fill="#faf9fc"/>
-  <rect width="390" height="64" fill="#efedf2"/>
+  <defs><filter id="hero-glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <rect x="0" y="0" width="390" height="844" rx="0" fill="#FAF9FC"/>
+  <path d="M0 64h390" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="16" y="40" class="title">Interview Command Centre</text>
-  <g aria-label="Settings" fill="none" stroke="#242329" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="334" y="8" width="48" height="48" fill="transparent" stroke="none"/>
-    <path d="M355 22h6l1 3 3 1 3-1 3 5-2 2v3l2 2-3 5-3-1-3 1-1 3h-6l-1-3-3-1-3 1-3-5 2-2v-3l-2-2 3-5 3 1 3-1z" transform="translate(36 2) scale(.9)"/>
-    <circle cx="358.2" cy="32.15" r="3"/>
+  <rect x="334" y="12" width="40" height="40" rx="12" fill="#F1EFF4"/>
+  <g aria-label="Settings">
+  <path d="M351 22h6l1 3 3 1 3-1 3 5-2 2v2l2 2-3 5-3-1-3 1-1 3h-6l-1-3-3-1-3 1-3-5 2-2v-2l-2-2 3-5 3 1 3-1z" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="354" cy="33" r="3" fill="#F1EFF4" stroke="#5F5B66"/>
   </g>
-
-  <g fill="none" stroke="#746f7b">
-    <rect x="16" y="81" width="111" height="32" rx="8"/>
-    <rect x="135" y="81" width="111" height="32" rx="8"/>
-    <rect x="254" y="81" width="120" height="32" rx="8"/>
-  </g>
-  <text x="29" y="102" class="label">Channel</text>
-  <text x="148" y="102" class="label">Status</text>
-  <text x="267" y="102" class="label">Type</text>
-  <path d="m103 95 4 4 4-4m111 0 4 4 4-4m120 0 4 4 4-4" fill="none" stroke="#242329" stroke-width="1.6"/>
-
-  <rect x="16" y="130" width="358" height="48" rx="24" fill="#e9e4f7"/>
-  <text x="32" y="159" class="label accent">Needs a date</text>
-  <path d="m345 149 6 5-6 5" fill="none" stroke="#4e467a" stroke-width="2"/>
-
-  <text x="16" y="208" class="heading">Overdue</text>
-  <path d="M16 337h358M16 526h358M16 679h358" stroke="#d7d3dd"/>
-  <text x="16" y="238" class="heading">Violet Lantern Works</text>
-  <text x="16" y="259" class="body">QA Intern · interview</text>
-  <text x="16" y="281" class="body">Event time · 18 Apr 2031, 15:00 IST</text>
-  <text x="16" y="302" class="label">Time reached</text>
-  <text x="16" y="323" class="label accent">Missing link</text>
-  <path d="m351 266 6 6-6 6" fill="none" stroke="#615d68" stroke-width="2"/>
-
-  <text x="16" y="370" class="heading">Paper Comet Labs</text>
-  <text x="16" y="392" class="body">assessment · indeed</text>
-  <text x="16" y="415" class="body">Deadline · 20 May 2031, 18:00 IST</text>
-  <text x="16" y="438" class="label">24 hours remaining</text>
-  <text x="16" y="460" class="label accent">Missing link</text>
-  <rect x="16" y="473" width="358" height="38" rx="12" fill="#e9e4f7"/>
-  <text x="28" y="497" class="label accent">Reminder · Deadline in 24 hours</text>
-  <path d="m351 408 6 6-6 6" fill="none" stroke="#615d68" stroke-width="2"/>
-
-  <text x="16" y="557" class="heading">Undated</text>
-  <text x="16" y="587" class="heading">Indigo Teacup Studio</text>
-  <text x="16" y="609" class="body">Support Intern · screening</text>
-  <text x="16" y="631" class="body">Event time · Needs confirmation</text>
-  <text x="16" y="653" class="label accent">Missing link</text>
-  <path d="m351 613 6 6-6 6" fill="none" stroke="#615d68" stroke-width="2"/>
-
-  <rect x="225" y="748" width="149" height="56" rx="16" fill="#4e467a"/>
-  <path d="M244 776h14m-7-7v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-  <text x="269" y="781" class="label on-accent">Paste invite</text>
+  <rect x="16" y="81" width="89" height="36" rx="18" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <text x="30" y="103" class="meta">Channel</text>
+  <path d="M87 97l3 3 3-3" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="113" y="81" width="76" height="36" rx="18" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <text x="127" y="103" class="meta">Status</text>
+  <path d="M171 97l3 3 3-3" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="197" y="81" width="69" height="36" rx="18" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <text x="211" y="103" class="meta">Type</text>
+  <path d="M248 97l3 3 3-3" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="129" width="126" height="36" rx="18" fill="#F1EFF4" stroke="#E3E0E7"/>
+  <text x="30" y="151" class="label">Needs a date</text>
+  <path d="M125 143l4 4-4 4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="16" y="199" class="section">Overdue</text>
+  <rect x="16" y="211" width="358" height="131" rx="16" fill="none" stroke="#4E467A" opacity=".42" stroke-width="2" filter="url(#hero-glow)"/>
+  <rect x="16" y="214" width="358" height="131" rx="16" fill="#F1EFF4"/>
+  <rect x="16" y="211" width="358" height="131" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <rect x="16" y="227" width="3" height="99" rx="1.5" fill="#4E467A"/>
+  <text x="32" y="242" class="heading">Violet Lantern Works</text>
+  <text x="32" y="264" class="meta">QA Intern · interview</text>
+  <text x="32" y="290" class="body">Event time · 18 Apr 2031, 15:00 IST</text>
+  <text x="32" y="319" class="accent">Time reached</text>
+  <text x="358" y="319" class="meta" text-anchor="end">Missing link</text>
+  <text x="16" y="382" class="section">20 May 2031</text>
+  <path d="M16 394h358" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="424" class="heading">Paper Comet Labs</text>
+  <text x="32" y="447" class="meta">assessment · indeed</text>
+  <text x="32" y="474" class="body">Deadline · 20 May 2031, 18:00 IST</text>
+  <text x="32" y="503" class="accent">24 hours remaining</text>
+  <text x="358" y="503" class="meta" text-anchor="end">Missing link</text>
+  <rect x="32" y="517" width="326" height="38" rx="10" fill="#F1EFF4"/>
+  <path d="M48 540h12l-2-3v-4a4 4 0 0 0-8 0v4zm4 3h4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="70" y="541" class="label">Reminder · Deadline in 24 hours</text>
+  <path d="M16 570h358" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="16" y="609" class="section">Undated</text>
+  <path d="M16 621h358" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="651" class="heading">Indigo Teacup Studio</text>
+  <text x="32" y="674" class="meta">Support Intern · screening</text>
+  <text x="32" y="701" class="body">Event time · Needs confirmation</text>
+  <text x="32" y="725" class="meta">Missing link</text>
+  <path d="M16 740h358" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="226" y="768" width="148" height="52" rx="26" fill="#F1EFF4"/>
+  <rect x="226" y="765" width="148" height="52" rx="26" fill="#4E467A"/>
+  <path d="M245 791h14m-7-7v14" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="269" y="796" class="on">Paste invite</text>
 </svg>

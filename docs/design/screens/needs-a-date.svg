@@ -1,40 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title description">
   <title id="title">Needs a date</title>
-  <desc id="description">Two undated rows. Both open Item detail with Event time focused. Indigo's second candidate and Friday 3 PM have null values.</desc>
+  <desc id="description">Two undated rows. Both open Item detail with Event time focused. Indigo&#x27;s second candidate and Friday 3 PM have null values.</desc>
   <style>
-    text { font-family: Roboto, Arial, sans-serif; fill: #242329; }
-    .title { font-size: 20px; font-weight: 600; }
+    text { font-family: Roboto, Arial, sans-serif; fill: #1C1B1F; font-size: 14px; }
+    .title { font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
+    .headline { font-size: 24px; font-weight: 600; letter-spacing: -.5px; }
     .heading { font-size: 16px; font-weight: 600; }
-    .body { font-size: 14px; }
-    .label { font-size: 14px; font-weight: 600; }
-    .helper { font-size: 14px; fill: #4d4954; }
-    .accent { fill: #4e467a; }
-    .on-accent { fill: #fff; }
+    .label { font-weight: 500; }
+    .meta, .section { font-size: 12px; fill: #5F5B66; }
+    .section, .accent { font-weight: 600; }
+    .accent { fill: #4E467A; }
+    .on { fill: #FFFFFF; font-weight: 500; }
+    .error { fill: #B3261E; font-weight: 500; }
   </style>
-  <rect width="390" height="844" fill="#faf9fc"/>
-  <rect width="390" height="64" fill="#efedf2"/>
-  <g aria-label="Back"><rect x="4" y="8" width="48" height="48" fill="transparent"/><path d="M35 32H20m7-7-7 7 7 7" fill="none" stroke="#242329" stroke-width="2"/></g>
-  <rect x="16" y="80" width="358" height="271" rx="12" fill="#efedf2" stroke="none"/>
-  <rect x="28" y="150" width="334" height="43" rx="8" fill="#e9e4f7" stroke="none"/>
-  <rect x="16" y="369" width="358" height="232" rx="12" fill="#efedf2" stroke="none"/>
-  <rect x="28" y="438" width="334" height="43" rx="8" fill="#e9e4f7" stroke="none"/>
-  <path d="m344 100 6 6-6 6" fill="none" stroke="#746f7b" stroke-width="1.5"/>
-  <path d="m344 388 6 6-6 6" fill="none" stroke="#746f7b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="390" height="844" rx="0" fill="#FAF9FC"/>
+  <path d="M0 64h390" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <g aria-label="Back">
+  <path d="M36 32H20m7-7-7 7 7 7" fill="none" stroke="#1C1B1F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
   <text x="56" y="40" class="title">Needs a date</text>
-  <text x="28" y="109" class="heading">Indigo Teacup Studio</text>
-  <text x="28" y="132" class="helper">Support Intern · Screening</text>
-  <text x="40" y="176" class="label accent">Event time · Needs confirmation</text>
-  <text x="28" y="212" class="body">2031-06-10T10:00:00+05:30</text>
-  <text x="28" y="232" class="helper">10 Jun 2031, 10:00 IST</text>
-  <text x="28" y="252" class="helper">2031-06-10T04:30:00.000Z</text>
-  <text x="28" y="278" class="body">11 June 2031 at 10 AM</text>
-  <text x="28" y="299" class="helper">Missing time zone</text>
-  <text x="28" y="325" class="label">Missing link · Missing channel · Missing status</text>
-  <text x="28" y="397" class="heading">Missing company</text>
-  <text x="28" y="420" class="helper">Original paste evidence</text>
-  <text x="40" y="464" class="label accent">Event time · Needs confirmation</text>
-  <text x="28" y="499" class="body">Friday 3 PM</text>
-  <text x="28" y="523" class="helper">Calendar date and time zone required</text>
-  <text x="28" y="550" class="label">Missing link · Missing role · Missing status</text>
-  <text x="28" y="573" class="label">Missing channel · Missing type</text>
+  <rect x="16" y="85" width="358" height="272" rx="16" fill="#F1EFF4"/>
+  <rect x="16" y="82" width="358" height="272" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <rect x="16" y="98" width="3" height="240" rx="1.5" fill="#4E467A"/>
+  <path d="M348 106l4 4-4 4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="116" class="heading">Indigo Teacup Studio</text>
+  <text x="32" y="134" class="meta">Support Intern · Screening</text>
+  <rect x="32" y="149" width="326" height="34" rx="8" fill="#F1EFF4"/>
+  <rect x="32" y="155" width="2" height="22" rx="1" fill="#4E467A"/>
+  <text x="44" y="171" class="accent">Event time · Needs confirmation</text>
+  <text x="32" y="207" class="body">2031-06-10T10:00:00+05:30</text>
+  <text x="32" y="227" class="meta">10 Jun 2031, 10:00 IST</text>
+  <text x="32" y="246" class="meta">2031-06-10T04:30:00.000Z</text>
+  <path d="M32 258h326" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="281" class="body">11 June 2031 at 10 AM</text>
+  <text x="32" y="302" class="meta">Missing time zone</text>
+  <path d="M32 314h326" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="336" class="meta">Missing link · Missing channel · Missing status</text>
+  <rect x="16" y="372" width="358" height="219" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <path d="M348 396l4 4-4 4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="406" class="heading">Missing company</text>
+  <text x="32" y="424" class="meta">Original paste evidence</text>
+  <rect x="32" y="439" width="326" height="34" rx="8" fill="#F1EFF4"/>
+  <rect x="32" y="445" width="2" height="22" rx="1" fill="#4E467A"/>
+  <text x="44" y="461" class="accent">Event time · Needs confirmation</text>
+  <text x="32" y="497" class="body">Friday 3 PM</text>
+  <text x="32" y="518" class="meta">Calendar date and time zone required</text>
+  <path d="M32 531h326" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="553" class="meta">Missing link · Missing role · Missing status</text>
+  <text x="32" y="573" class="meta">Missing channel · Missing type</text>
 </svg>
