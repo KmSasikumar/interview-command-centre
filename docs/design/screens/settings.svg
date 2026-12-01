@@ -2,141 +2,146 @@
   <title id="title">Settings</title>
   <desc id="description">Listener state is Unknown when stale. Permission and battery optimisation values and health timestamps are blank until read. Saver is illustrated off and mobile data at its on default. AI controls are held design references.</desc>
   <style>
-    text { font-family: Roboto, Arial, sans-serif; fill: #1C1B1F; font-size: 14px; }
-    .title { font-size: 20px; font-weight: 600; letter-spacing: -.4px; }
-    .headline { font-size: 24px; font-weight: 600; letter-spacing: -.5px; }
+    text { font-family: Roboto, sans-serif; fill: #1B1B25; font-size: 14px; }
+    .title { font-size: 22px; font-weight: 600; letter-spacing: -.35px; }
     .heading { font-size: 16px; font-weight: 600; }
-    .label { font-weight: 500; }
-    .meta, .section { font-size: 12px; fill: #5F5B66; }
-    .section, .accent { font-weight: 600; }
-    .accent { fill: #4E467A; }
-    .on { fill: #FFFFFF; font-weight: 500; }
-    .error { fill: #B3261E; font-weight: 500; }
+    .label { font-weight: 600; }
+    .meta, .section { font-size: 12px; fill: #474653; }
+    .section, .accent, .action { font-weight: 600; }
+    .accent { fill: #21186C; }
+    .action { fill: #4F46E5; }
+    .on { fill: #FFFFFF; font-weight: 600; }
+    .error { fill: #BA1A1A; font-weight: 600; }
+    .overdue { fill: #410002; font-weight: 600; }
+    .upcoming { fill: #21186C; font-weight: 600; }
+    .missing { fill: #42414D; }
+    .held { fill: #474653; font-weight: 600; }
   </style>
-  <rect x="0" y="0" width="390" height="844" rx="0" fill="#FAF9FC"/>
-  <path d="M0 64h390" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="0" y="0" width="390" height="844" rx="0" fill="#FCFAFF"/>
+  <rect x="0" y="0" width="390" height="64" rx="0" fill="#F3F1FA"/>
+  <path d="M0 64h390" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
   <g aria-label="Back">
-  <path d="M36 32H20m7-7-7 7 7 7" fill="none" stroke="#1C1B1F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 32H20m7-7-7 7 7 7" fill="none" stroke="#1B1B25" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="56" y="40" class="title">Settings</text>
-  <rect x="16" y="79" width="358" height="308" rx="16" fill="#F1EFF4"/>
-  <rect x="16" y="76" width="358" height="308" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
-  <rect x="16" y="92" width="3" height="276" rx="1.5" fill="#4E467A"/>
+  <rect x="16" y="77" width="358" height="308" rx="16" fill="#D7D2E4"/>
+  <rect x="16" y="76" width="358" height="308" rx="16" fill="#EEE9FF"/>
+  <rect x="16" y="92" width="3" height="276" rx="1.5" fill="#4F46E5"/>
   <text x="32" y="103" class="heading">Notification capture</text>
-  <rect x="32" y="117" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <rect x="32" y="117" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 121) scale(.8)">
-  <path d="M4 14h12l-2-3V8a4 4 0 0 0-8 0v3zm4 3h4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 14h12l-2-3V8a4 4 0 0 0-8 0v3zm4 3h4" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="134" class="body">Notification Access</text>
-  <text x="358" y="133" class="meta" text-anchor="end">Open settings</text>
-  <path d="M66 148h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="155" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <text x="358" y="133" class="meta action" text-anchor="end">Open settings</text>
+  <path d="M66 148h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="155" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 159) scale(.8)">
-  <path d="M5 5h10v12H5zM8 3h4m-3 5-1 3h4l-1 3" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 5h10v12H5zM8 3h4m-3 5-1 3h4l-1 3" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="172" class="body">Battery optimisation</text>
-  <text x="358" y="171" class="meta" text-anchor="end">Open settings</text>
-  <path d="M66 186h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="195" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <text x="358" y="171" class="meta action" text-anchor="end">Open settings</text>
+  <path d="M66 186h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="195" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 199) scale(.8)">
-  <path d="M5 11a7 7 0 0 1 14 0M7 12v4H5v-4zm10 0v4h2v-4z" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 11a7 7 0 0 1 14 0M7 12v4H5v-4zm10 0v4h2v-4z" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="207" class="body">Listener connection</text>
   <text x="66" y="222" class="meta">Unknown</text>
-  <text x="358" y="211" class="meta" text-anchor="end">Reconnect listener</text>
-  <path d="M66 231h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="236" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <text x="358" y="211" class="meta action" text-anchor="end">Reconnect listener</text>
+  <path d="M66 231h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="236" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 240) scale(.8)">
-  <path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-5v5l3 2" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-5v5l3 2" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="253" class="body">Last notification seen</text>
-  <path d="M66 265h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="270" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M66 265h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="270" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 274) scale(.8)">
-  <path d="M4 13v4h12v-4M10 13V3m-4 4 4-4 4 4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 13v4h12v-4M10 13V3m-4 4 4-4 4 4" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="287" class="body">Last successful upload</text>
-  <path d="M66 299h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="304" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M66 299h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="304" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 308) scale(.8)">
-  <path d="M2 10h4l2-5 4 10 2-5h4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2 10h4l2-5 4 10 2-5h4" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="321" class="body">Last acknowledged heartbeat age</text>
-  <path d="M66 333h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="341" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M66 333h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="341" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 345) scale(.8)">
-  <path d="M4 5v10m12-10v10M4 10h12" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 5v10m12-10v10M4 10h12" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="353" class="body">Offline bounds</text>
   <text x="66" y="368" class="meta">Last acknowledgement to next observation</text>
-  <rect x="16" y="399" width="358" height="210" rx="16" fill="#F1EFF4"/>
-  <rect x="16" y="396" width="358" height="210" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
-  <rect x="32" y="405" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <rect x="16" y="397" width="358" height="210" rx="16" fill="#D7D2E4"/>
+  <rect x="16" y="396" width="358" height="210" rx="16" fill="#F3F1FA"/>
+  <rect x="32" y="405" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 409) scale(.8)">
-  <path d="M5 5h10v12H5zM8 3h4m-3 5-1 3h4l-1 3" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 5h10v12H5zM8 3h4m-3 5-1 3h4l-1 3" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="422" class="body">Open system battery settings</text>
-  <path d="M346 413l4 4-4 4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M66 438h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="446" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M346 413l4 4-4 4" fill="none" stroke="#474653" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 438h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="446" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 450) scale(.8)">
-  <path d="M5 5h10v12H5zM8 3h4m-3 5-1 3h4l-1 3" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 5h10v12H5zM8 3h4m-3 5-1 3h4l-1 3" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="463" class="body">Battery saver</text>
   <g aria-label="Battery saver, off">
-  <rect x="322" y="448" width="36" height="20" rx="10" fill="#F1EFF4" stroke="#5F5B66"/>
-  <circle cx="332" cy="458" r="7" fill="#5F5B66"/>
+  <rect x="322" y="448" width="36" height="20" rx="10" fill="#EAE7F3" stroke="#777583"/>
+  <circle cx="332" cy="458" r="7" fill="#474653"/>
   </g>
-  <path d="M66 478h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="486" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M66 478h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="486" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 490) scale(.8)">
-  <path d="M4 16v-3m4 3V9m4 7V6m4 10V3" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 16v-3m4 3V9m4 7V6m4 10V3" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="503" class="body">Upload on mobile data</text>
   <g aria-label="Upload on mobile data, on">
-  <rect x="322" y="488" width="36" height="20" rx="10" fill="#4E467A"/>
+  <rect x="322" y="488" width="36" height="20" rx="10" fill="#4F46E5"/>
   <circle cx="348" cy="498" r="7" fill="#FFFFFF"/>
   </g>
-  <path d="M66 518h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="526" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M66 518h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="526" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 530) scale(.8)">
-  <path d="M15 14A7 7 0 0 1 8 4a7 7 0 1 0 7 10z" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 14A7 7 0 0 1 8 4a7 7 0 1 0 7 10z" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="538" class="body">Quiet hours · 11 PM–7 AM</text>
   <text x="66" y="553" class="meta">See Day 2 capture thresholds</text>
-  <path d="M66 566h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="573" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M66 566h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="573" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 577) scale(.8)">
-  <path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-5v5l3 2" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-5v5l3 2" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="590" class="body">Reminder lead time · 24 hours</text>
-  <rect x="16" y="621" width="358" height="121" rx="16" fill="#F1EFF4"/>
-  <rect x="16" y="618" width="358" height="121" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
-  <rect x="32" y="626" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <rect x="16" y="619" width="358" height="121" rx="16" fill="#D7D2E4"/>
+  <rect x="16" y="618" width="358" height="121" rx="16" fill="#F3F1FA"/>
+  <rect x="32" y="626" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 630) scale(.8)">
-  <path d="M5 3h10v14H5zm3 5h4m-4 4h4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 3h10v14H5zm3 5h4m-4 4h4" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="643" class="body">Why was this imported?</text>
-  <path d="M346 634l4 4-4 4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M66 658h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="666" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M346 634l4 4-4 4" fill="none" stroke="#474653" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 658h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="666" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 670) scale(.8)">
-  <path d="M4 13v4h12v-4M10 3v10m-4-4 4 4 4-4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 13v4h12v-4M10 3v10m-4-4 4 4 4-4" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="683" class="body">Export my data</text>
-  <path d="M346 674l4 4-4 4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M66 698h292" fill="none" stroke="#E3E0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="706" width="24" height="24" rx="7" fill="#F1EFF4"/>
+  <path d="M346 674l4 4-4 4" fill="none" stroke="#474653" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 698h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="706" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 710) scale(.8)">
-  <path d="M4 6h12M6 6l1 11h6l1-11M8 4h4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 6h12M6 6l1 11h6l1-11M8 4h4" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="723" class="error">Delete my data</text>
-  <path d="M346 714l4 4-4 4" fill="none" stroke="#5F5B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="16" y="754" width="358" height="75" rx="16" fill="#F1EFF4"/>
-  <rect x="16" y="751" width="358" height="75" rx="16" fill="#FFFFFF" stroke="#E3E0E7"/>
+  <path d="M346 714l4 4-4 4" fill="none" stroke="#474653" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="752" width="358" height="75" rx="16" fill="#D7D2E4"/>
+  <rect x="16" y="751" width="358" height="75" rx="16" fill="#F3F1FA"/>
   <text x="32" y="777" class="heading">AI ingest · Held design</text>
-  <rect x="32" y="786" width="157" height="30" rx="15" fill="#FFFFFF" stroke="#E3E0E7"/>
-  <text x="110.5" y="806.0" class="label" text-anchor="middle">Generate AI prompt</text>
-  <rect x="197" y="786" width="161" height="30" rx="15" fill="#FFFFFF" stroke="#E3E0E7"/>
-  <text x="277.5" y="806.0" class="label" text-anchor="middle">Rotate ingest token</text>
+  <rect x="32" y="786" width="157" height="30" rx="15" fill="#EAE7F3"/>
+  <text x="110.5" y="806.0" class="held" text-anchor="middle">Generate AI prompt</text>
+  <rect x="197" y="786" width="161" height="30" rx="15" fill="#EAE7F3"/>
+  <text x="277.5" y="806.0" class="held" text-anchor="middle">Rotate ingest token</text>
 </svg>

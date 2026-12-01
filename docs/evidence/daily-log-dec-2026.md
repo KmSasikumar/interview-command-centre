@@ -46,3 +46,9 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - Recorded the per-screen design decisions in [Day 3 redesign notes](../design/day-3-redesign-notes.md). Verified all six SVGs programmatically against the original labels and sample content, including the verbatim paste and disclosure.
 - Ran `npm test`. The docs-only scaffold has no package.json or npm test suite — no test suite exists, so no tests were run and none claimed passed.
 - Committed as `stage-2: redesign wireframes from 21st.dev reference` and pushed to remote main; remote HEAD verified after push.
+
+### 1 Dec — Design Round 2
+
+- Applied one indigo Material 3 palette, a Roboto type scale and filled tonal surfaces across the six Android mockups. The Timeline Overdue card retains the set’s sole static glow.
+- Parsed and rendered each 390×844 SVG. Compared visible text, text placement and control labels with Day 3, including link order, the fictional examples and the onboarding disclosure.
+- Recorded the palette, type scale and per-screen references in [Round 2 design notes](../design/redesign-round-2-notes.md). Loading, empty and recovery copy remains open. AI ingest remains on HOLD.
