@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title description">
+  <title id="title">Interview Command Centre Paste Inbox</title>
+  <desc id="description">Android Material 3 light wireframe. The raw invite is empty and the optional channel menu is shown open with no channel selected.</desc>
+  <style>
+    text { font-family: Roboto, Arial, sans-serif; fill: #242329; }
+    .title { font-size: 20px; font-weight: 600; }
+    .body { font-size: 16px; }
+    .label { font-size: 14px; font-weight: 600; }
+    .helper { font-size: 14px; fill: #4d4954; }
+  </style>
+  <rect width="390" height="844" fill="#faf9fc"/>
+  <rect width="390" height="64" fill="#efedf2"/>
+  <g aria-label="Back">
+    <rect x="4" y="8" width="48" height="48" fill="transparent"/>
+    <path d="M35 32H20m7-7-7 7 7 7" fill="none" stroke="#242329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="56" y="40" class="title">Paste Inbox</text>
+
+  <rect x="16" y="96" width="358" height="206" rx="4" fill="none" stroke="#746f7b"/>
+  <rect x="27" y="85" width="80" height="19" fill="#faf9fc"/>
+  <text x="32" y="101" class="label">Raw invite</text>
+
+  <rect x="16" y="335" width="358" height="56" rx="4" fill="none" stroke="#746f7b"/>
+  <rect x="27" y="324" width="138" height="19" fill="#faf9fc"/>
+  <text x="32" y="340" class="label">Channel (optional)</text>
+  <path d="m343 365 6-6 6 6" fill="none" stroke="#242329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="397" width="358" height="248" rx="4" fill="#efedf2" stroke="#d7d3dd"/>
+  <text x="32" y="429" class="body">gmail</text>
+  <text x="32" y="477" class="body">linkedin</text>
+  <text x="32" y="525" class="body">indeed</text>
+  <text x="32" y="573" class="body">internshala</text>
+  <text x="32" y="621" class="body">whatsapp</text>
+
+  <rect x="16" y="748" width="358" height="48" rx="24" fill="#4e467a"/>
+  <text x="195" y="778" class="label" style="fill:#fff" text-anchor="middle">Save</text>
+  <text x="195" y="820" class="helper" text-anchor="middle">Saving opens Item detail + prep notes.</text>
+</svg>

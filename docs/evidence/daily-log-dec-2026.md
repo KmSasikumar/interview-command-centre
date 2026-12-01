@@ -1,0 +1,34 @@
+# ICC — Daily Log, December 2026
+
+Owner order 30 Nov: record ALL of it for the submission — every chat and
+how the work is done with Codex. The full record lives in
+`docs/evidence/evidence-log.md` (repo rule 10: date, stage, model,
+prompt summary, outcome, session id). This file is the day-to-day
+progress log the owner checks daily.
+
+Schedule (owner, 30 Nov): Design 1–6 Dec | Build 7–17 Dec (18 buffer) |
+Testing 17–22 Dec | Review 22–24 Dec | Deploy + testing 24–28 Dec |
+Submit 28 Dec if possible (deadline 29 Dec).
+
+## 29 Nov 2026 — Challenge starts, Stage 1 done
+- GFG Build with Codex 1-Month Challenge started. Project chosen: Interview Command Centre — one timeline for every interview/assessment across Gmail, LinkedIn, Indeed, Internshala, WhatsApp.
+- Repo created 13:51 IST (public, KmSasikumar/interview-command-centre). Stage 1 Understand done in Codex + scaffold pushed, verified live. Evidence log: Stage 1 session + scaffold rows.
+- Build with Codex 90-minute live workshop completed (certificate in 3–5 business days).
+- Owner order 29 Nov evening: no intervention needed from him on the build; he sets the day-to-day plan on 30 Nov and I run it daily accordingly.
+
+## 30 Nov 2026 — Stage 2 done, design plan, review loop, schedule set
+- Stage 2 Design committed + pushed (b0a16ae, remote HEAD verified). Evidence log: Stage 2 session + commit rows.
+- Whole design plan written (docs/design-plan-30nov.md): screens, endpoint (POST /api/ai-ingest), connection model (generated prompt → agentic AI → scheduled push every 2–3h → endpoint), wire schema v1.1, notification design, battery + settings screens.
+- Research (supporting material only, not build work): notification feasibility (ChatGPT Deep Research + Gemini) + comparison; designer tools + deployment options (ChatGPT + Gemini) + comparisons. Docs in docs/research/.
+- Codex loophole review loop, rounds 1–3 (session 01a22c00-5b4d-7ee0-b035-f634073035dc, stays open, do not close): Round 1 found 31 loopholes (8 critical, 19 major, 4 minor); Round 2 verified 9 resolved, 21 partial, 1 open, 12 new follow-ups; Round 3 left all 12 partial + 4 new criticals. Loop PARKED 30 Nov — the plan it reviewed was superseded by the owner's direction. Evidence log: all three rounds.
+- Owner direction, set 30 Nov: ALL APP, NO WEBSITE (one Android app, native Compose, Material 3); app built FRESH in Codex from the repo's Stage 1 + Stage 2 design; Vibe Forge hackathon dropped; GFG 1-month challenge stands, submit by Tue 29 Dec 2026.
+- Owner schedule, set 30 Nov: Design 1–6 Dec (whole layout, structure, flow — screens as images, accurate) | Build 7–17 Dec (18 buffer) | Testing 17–22 Dec | Review 22–24 Dec | Deploy + testing 24–28 Dec | Submit 28 Dec if possible (deadline 29 Dec). Stage plan (docs/stage-plan.md) and app plan (docs/app-plan-30nov.md §5) updated with his dates.
+- Daily cron set: `icc-daily-build`, daily ~09:30 IST from 1 Dec — runs the day's stage, logs every Codex session, reports progress to main chat. Remove after the 28 Dec submission.
+- Owner is present day to day to assist and check progress — progress reported daily.
+
+## 1 Dec — Design, day 1
+- **Screen inventory + navigation flow done** (Codex, gpt-6.2-sol): `docs/design/day-1-screen-inventory.md` — all 6 Android screens (Timeline, Paste Inbox, Item detail + prep notes, Needs a date, Settings, Onboarding) with exact fields, actions, states, endpoints from the Stage 2 contract, Friday 3 PM named case, and a navigation flow table. Every field traced to its source section; undecided layout choices (bottom nav vs nav rail, Today/Overdue/Done grouping, delete destination, focus field) marked "to decide in Day 2–3 layout work" instead of invented.
+- **First two wireframes done**: `docs/design/screens/timeline.svg` + `paste-inbox.svg` (390×844, Material 3 light) — Timeline with Overdue/undated rows, countdown, due reminder, "Missing link" labels; Paste Inbox with empty raw-invite field and the five-channel selector open, nothing selected. Stage 2 fictional examples only (Violet Lantern Works, Paper Comet Labs, Indigo Teacup Studio). Verified: both SVGs parse, labels present, no invented fields.
+- **One fix carried to Day 2**: inventory's Settings "battery used last 24h" line conflicts with the design-plan §14 (M20) correction — last-24h battery use is not available to a normal app; the screen should link to system battery settings instead. Day 2 to reconcile.
+- **Note**: first Codex exec attempt died on a stdout pipe error before writing anything; re-run completed cleanly (exit 0). Session id + token usage were not reported by the CLI — recorded as unavailable in the evidence log.
+- **Next (Day 2, 2 Dec)**: layout work — navigation pattern, Today/Overdue/Done grouping, remaining four screen wireframes (Item detail, Needs a date, Settings, Onboarding); provider-gate decision for AI ingest is also due 2 Dec per the app plan.
