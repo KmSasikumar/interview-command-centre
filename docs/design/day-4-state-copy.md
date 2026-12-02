@@ -10,18 +10,18 @@ Source references: **D2** = [day-2-layout-decisions.md](day-2-layout-decisions.m
 
 | State or action | Copy or decision | Source |
 | --- | --- | --- |
-| Initial list or reminder loading | **OPEN** — Decide progress wording and whether reminder loading needs its own label. | D2, Control and state copy |
-| Empty timeline | **OPEN** — Decide the first-use empty message. | D2, Control and state copy |
-| Empty filtered list | **OPEN** — Decide the no-match message for active filters. | D2, Control and state copy |
-| Clear filters | **OPEN** — Approve the action label. | D2, Control and state copy |
+| Initial list or reminder loading | **Decided** — “Loading…” One label covers the list and reminders; no separate reminder label. | D2, Control and state copy |
+| Empty timeline | **Decided** — “No interviews or assessments yet.” | D2, Control and state copy |
+| Empty filtered list | **Decided** — “No items match these filters.” | D2, Control and state copy |
+| Clear filters | **Decided** — “Clear filters” | D2, Control and state copy |
 | Empty-state capture action | **Sourced** — “Paste invite” | D2, Navigation and Timeline |
 | List or reminder read returns `INTERNAL_ERROR` | **Sourced** — “An unexpected error occurred.” | S2 §2, Exact error bodies |
-| List read failure outside the defined API response | **OPEN** — Decide wording for list fetch failure. | D2, Control and state copy |
-| List retry | **OPEN** — Approve the list retry label. | D2, Control and state copy |
-| Reminder read failure outside the defined API response | **OPEN** — Decide wording that identifies unavailable reminders without claiming there are none. | D2, Control and state copy |
-| Reminder retry | **OPEN** — Approve the reminder retry label. | D2, Control and state copy |
-| List read recovery | **OPEN** — Decide whether to announce a successful refresh and approve the wording if needed. | D2, Control and state copy |
-| Reminder read recovery | **OPEN** — Decide whether to announce restored reminder data and approve wording if needed. | D2, Control and state copy |
+| List read failure outside the defined API response | **Decided** — “Could not load items.” | D2, Control and state copy |
+| List retry | **Decided** — “Retry” | D2, Control and state copy |
+| Reminder read failure outside the defined API response | **Decided** — “Reminders unavailable.” | D2, Control and state copy |
+| Reminder retry | **Decided** — “Retry” | D2, Control and state copy |
+| List read recovery | **Decided** — No announcement. The refreshed list is the confirmation. | D2, Control and state copy |
+| Reminder read recovery | **Decided** — No announcement. Restored reminders appear in the list. | D2, Control and state copy |
 | Due reminder after refresh | **Sourced** — “Reminder · Deadline in {duration}” | D2, Control and state copy |
 
 Writes and deletion are handled in Item detail or Paste Inbox. After deletion from Timeline, refresh the list and preserve its filters. Omit empty groups and countdowns for undated rows. (D2, Item detail and missing facts; Navigation and Timeline.)
@@ -30,19 +30,19 @@ Writes and deletion are handled in Item detail or Paste Inbox. After deletion fr
 
 | State or action | Copy or decision | Source |
 | --- | --- | --- |
-| Submission loading | **OPEN** — Decide the in-progress label while creating the item. | D2, Control and state copy |
+| Submission loading | **Decided** — “Saving…” | D2, Control and state copy |
 | Blank entry | **Sourced** — “Raw invite” | D2, Control and state copy |
 | Unset channel | **Sourced** — “Channel (optional)” | D2, Control and state copy |
 | Input rejected as `INVALID_INPUT` | **Sourced** — “Request input is invalid.” | S2 §2, Exact error bodies |
-| Inline validation | **OPEN** — Approve field-specific wording for blank or whitespace-only text, excess length or NUL, and any invalid channel selection. | S2 §2, Validation; D2, Control and state copy |
+| Inline validation | **Decided** — Blank or whitespace-only text: “Paste the invite text.” Over 20,000 characters: “Invite must be under 20,000 characters.” NUL: “Invite contains an unsupported character.” Invalid channel: “Choose a channel from the list.” | S2 §2, Validation; D2, Control and state copy |
 | Request-size rejection | **Sourced** — “Request body exceeds 256 KiB.” | S2 §2, Exact error bodies |
 | Save returns `INTERNAL_ERROR` | **Sourced** — “An unexpected error occurred.” | S2 §2, Exact error bodies |
-| Save request fails outside the defined API response | **OPEN** — Approve wording for a failed or unconfirmed submission. | D2, Control and state copy |
+| Save request fails outside the defined API response | **Decided** — “Could not save the invite.” | D2, Control and state copy |
 | Save action after correction | **Sourced** — “Save” | D2, Control and state copy |
-| Request retry | **OPEN** — Decide retry wording and when resubmission is safe if the create outcome is unknown. | D2, Control and state copy; S2 §2, POST /api/items |
+| Request retry | **Decided** — “Try again”. Resubmit only when the request failed before it was sent; if the outcome is unknown, check Timeline for the item first instead of resubmitting. | D2, Control and state copy; S2 §2, POST /api/items |
 | Save destination helper | **Sourced** — “Saving opens Item detail + prep notes.” | D2, Control and state copy |
-| Save success or retry recovery | **OPEN** — Decide whether opening detail with the returned item needs a separate announcement, then approve its wording if needed. | S2 §3, Inbox paste; D2, Control and state copy |
-| Fictional-only public demo notice, if shown | **OPEN** — Approve wording beside the public demo paste box for fictional pastes and disposable storage. | S2 §4, SQLite file storage; D2, Control and state copy |
+| Save success or retry recovery | **Decided** — No announcement. Opening Item detail with the saved item is the confirmation. | S2 §3, Inbox paste; D2, Control and state copy |
+| Fictional-only public demo notice, if shown | **Decided** — “Demo only. Paste fictional invites — saved data can be lost.” | S2 §4, SQLite file storage; D2, Control and state copy |
 
 Start with a blank paste and channel. Retain both on failure. The create response opens detail even when extraction finds zero facts. There is no list read, filtered empty state or delete action here. (D2, Control and state copy; S2 §§2–3.)
 
@@ -50,32 +50,32 @@ Start with a blank paste and channel. Retain both on failure. The create respons
 
 | State or action | Copy or decision | Source |
 | --- | --- | --- |
-| Loading existing detail | **OPEN** — Approve loading wording for the item read. | D2, Control and state copy |
+| Loading existing detail | **Decided** — “Loading item…” | D2, Control and state copy |
 | Blank prep note | **Sourced** — “Prep note” | D2, Control and state copy |
 | Empty fact with no supporting candidate | **Sourced** — “Missing” | S2 §3, Item detail + prep notes |
 | Empty fact with unresolved evidence | **Sourced** — “Needs confirmation” | S2 §3, Item detail + prep notes |
 | Item 404 on read, save or delete | **Sourced** — “Item not found.” | S2 §2, Exact error bodies |
 | Read, save or delete returns `INTERNAL_ERROR` | **Sourced** — “An unexpected error occurred.” | S2 §2, Exact error bodies |
 | Save returns `INVALID_INPUT` | **Sourced** — “Request input is invalid.” | S2 §2, Exact error bodies |
-| Other read failure | **OPEN** — Approve wording for detail read failure outside the defined API response. | D2, Control and state copy |
-| Read retry | **OPEN** — Approve a retry label for recoverable reads and decide the next action for a 404. | D2, Control and state copy |
-| Other write failure | **OPEN** — Approve wording for field and prep-note save failures outside the defined API response. | D2, Control and state copy |
-| Write retry | **OPEN** — Decide the retry treatment and label for fact or candidate edits. | D2, Control and state copy |
+| Other read failure | **Decided** — “Could not load this item.” | D2, Control and state copy |
+| Read retry | **Decided** — “Retry” for recoverable reads. A 404 has no retry — return to the list. | D2, Control and state copy |
+| Other write failure | **Decided** — “Could not save your changes.” | D2, Control and state copy |
+| Write retry | **Decided** — “Try again”. Re-send the same save; a repeated PATCH keeps the same values. | D2, Control and state copy |
 | Prep-note save action | **Sourced** — “Save prep note” | D2, Control and state copy |
-| Fact-edit affordance | **OPEN** — Approve labels for entering, saving and clearing facts where control wording is absent. | S2 §3, Item detail + prep notes; D2, Control and state copy |
+| Fact-edit affordance | **Decided** — Enter: “Edit”. Save: “Save”. Clear: “Clear”. | S2 §3, Item detail + prep notes; D2, Control and state copy |
 | Clear status | **Sourced** — “Clear status” | D2, Control and state copy |
 | Candidate source helper | **Sourced** — “Confirmed choices use source “user”.” | [item-detail.svg](screens/item-detail.svg), Link candidate helper |
-| Candidate confirmation | **OPEN** — Decide whether candidate selection needs a separate confirmation control and approve any label. | D2, Control and state copy |
-| Stored link opening | **OPEN** — Approve the action or accessibility label for opening a validated stored link. | S2 §5, Parser rules; D2, Control and state copy |
-| Save success | **OPEN** — Decide whether fact changes and prep-note saves share an announcement and approve the wording. | D2, Control and state copy |
+| Candidate confirmation | **Decided** — No separate confirmation control. Tapping a candidate selects and saves it at once. | D2, Control and state copy |
+| Stored link opening | **Decided** — “Open link” | S2 §5, Parser rules; D2, Control and state copy |
+| Save success | **Decided** — Yes, one shared announcement: “Saved.” | D2, Control and state copy |
 | Delete confirmation title | **Sourced** — “Delete item?” | D2, Item detail and missing facts |
 | Delete confirmation body | **Sourced** — “Delete this item, its original paste, evidence, prep note and reminder?” | D2, Item detail and missing facts |
 | Dismiss delete confirmation | **Sourced** — “Cancel” | D2, Item detail and missing facts |
 | Confirm delete | **Sourced** — “Delete item” | D2, Item detail and missing facts |
-| Delete success | **OPEN** — Decide whether to announce successful deletion on the refreshed destination and approve any wording. | D2, Item detail and missing facts; S2 §2, DELETE (204 with empty body) |
-| Other delete failure | **OPEN** — Approve wording for deletion failure outside the defined API response. | D2, Item detail and missing facts |
-| Delete retry | **OPEN** — Decide the retry action and label with detail still available. | D2, Item detail and missing facts |
-| Read recovery | **OPEN** — Decide whether restored detail needs an announcement and approve any wording. | D2, Control and state copy |
+| Delete success | **Decided** — No announcement. The refreshed list without the item is the confirmation. | D2, Item detail and missing facts; S2 §2, DELETE (204 with empty body) |
+| Other delete failure | **Decided** — “Could not delete this item.” | D2, Item detail and missing facts |
+| Delete retry | **Decided** — “Try again”. Retry the delete from Item detail. | D2, Item detail and missing facts |
+| Read recovery | **Decided** — No announcement. The restored detail is the confirmation. | D2, Control and state copy |
 
 There is no filtered list. Keep unresolved fields blank. After successful deletion, refresh and return to the originating list with filters preserved, or to Timeline when detail opened after a paste save. Keep detail available on delete failure. (S2 §3; D2, Item detail and missing facts.)
 
@@ -83,12 +83,12 @@ There is no filtered list. Keep unresolved fields blank. After successful deleti
 
 | State or action | Copy or decision | Source |
 | --- | --- | --- |
-| Loading missing-facts list | **OPEN** — Approve progress wording for the filtered read. | D2, Control and state copy |
-| Empty / no matches for `view=missing` | **OPEN** — Approve copy for no items with flagged facts, including after the last matching row leaves. | D2, Control and state copy; S2 §2, GET /api/items |
+| Loading missing-facts list | **Decided** — “Loading items…” | D2, Control and state copy |
+| Empty / no matches for `view=missing` | **Decided** — “No items need a date.” | D2, Control and state copy; S2 §2, GET /api/items |
 | Read returns `INTERNAL_ERROR` | **Sourced** — “An unexpected error occurred.” | S2 §2, Exact error bodies |
-| Other read failure | **OPEN** — Approve wording for a failed missing-facts read. | D2, Control and state copy |
-| Read retry | **OPEN** — Approve the retry label. | D2, Control and state copy |
-| Read recovery | **OPEN** — Decide whether a successful refresh needs an announcement and approve any wording. | D2, Control and state copy |
+| Other read failure | **Decided** — “Could not load items.” | D2, Control and state copy |
+| Read retry | **Decided** — “Retry” | D2, Control and state copy |
+| Read recovery | **Decided** — No announcement. The refreshed list is the confirmation. | D2, Control and state copy |
 | Unresolved time in the Friday 3 PM case | **Sourced** — “Calendar date and time zone required” | D2, Control and state copy |
 | Unresolved link after the time is saved | **Sourced** — “Missing link” | S2 §3, Named case; D2, Item detail and missing facts |
 
@@ -98,38 +98,38 @@ The view itself is the missing-facts filter. Save and delete run in Item detail.
 
 | State or action | Copy or decision | Source |
 | --- | --- | --- |
-| Status loading | **OPEN** — Decide the initial health-read progress label. | D2, Control and state copy |
-| Notification Access value | **OPEN** — Approve the Settings row values for granted and missing access. | D2, Settings; Control and state copy |
-| Battery optimisation value | **OPEN** — Approve the values for Android-reported optimisation states. | D2, Settings; Control and state copy |
+| Status loading | **Decided** — “Checking status…” | D2, Control and state copy |
+| Notification Access value | **Decided** — Granted: “Granted”. Missing: “Not granted”. | D2, Settings; Control and state copy |
+| Battery optimisation value | **Decided** — “Optimised” when Android reports the app optimised; “Not optimised” when it reports unrestricted. | D2, Settings; Control and state copy |
 | Stale listener | **Sourced** — “Unknown” | D2, Settings |
-| Observed listener connection or disconnection | **OPEN** — Approve both live listener value labels. | D2, Settings; Control and state copy |
-| Status read failure | **OPEN** — Approve failure wording for reading permissions, listener health and settings. | D2, Control and state copy |
-| Status read retry | **OPEN** — Decide the refresh action and label after a failed status read. | D1, Settings; D2, Control and state copy |
+| Observed listener connection or disconnection | **Decided** — Connected: “Connected”. Disconnected: “Disconnected”. | D2, Settings; Control and state copy |
+| Status read failure | **Decided** — “Could not load status.” | D2, Control and state copy |
+| Status read retry | **Decided** — “Refresh”. Re-reads permissions, listener health and settings. | D1, Settings; D2, Control and state copy |
 | Permission or optimisation recovery action | **Sourced** — “Open settings” | D2, Control and state copy |
 | System battery shortcut | **Sourced** — “Open system battery settings” | D2, Settings |
 | Listener recovery action | **Sourced** — “Reconnect listener” | D2, Settings |
 | Silence warning | **Sourced** — “Companion silent since {time}” | D2, Capture thresholds |
-| Reconnect progress or failure | **OPEN** — Approve wording for the connection attempt and its failure. | D2, Settings; Control and state copy |
-| Recovery result | **OPEN** — Decide which observations warrant an announcement after permission recheck, reconnect or catch-up, and approve the wording. | D2, Settings; Capture thresholds |
-| Empty import audit log | **OPEN** — Approve wording when there are no audit records. | D1, Settings; D2, Control and state copy |
-| Audit read failure and retry | **OPEN** — Approve the audit unavailable message and retry label. | D1, Settings; D2, Control and state copy |
-| Settings save failure | **OPEN** — Approve wording when a writable preference fails to persist. | D2, Capture thresholds; Control and state copy |
-| Settings save retry | **OPEN** — Decide the retry affordance and label for preference changes. | D2, Control and state copy |
-| Settings save success | **OPEN** — Decide whether a saved preference needs a separate announcement and approve any wording. | D2, Control and state copy |
+| Reconnect progress or failure | **Decided** — Attempt: “Reconnecting…” Failure: “Could not reconnect the listener.” | D2, Settings; Control and state copy |
+| Recovery result | **Decided** — Announce only a restored state: “Notification Access granted.” or “Listener connected.” No announcement when a recheck changes nothing, or for catch-up. | D2, Settings; Capture thresholds |
+| Empty import audit log | **Decided** — “No imports yet.” | D1, Settings; D2, Control and state copy |
+| Audit read failure and retry | **Decided** — “Could not load import history.” Retry: “Retry”. | D1, Settings; D2, Control and state copy |
+| Settings save failure | **Decided** — “Could not save this setting.” | D2, Capture thresholds; Control and state copy |
+| Settings save retry | **Decided** — “Try again”. Re-apply the same preference change. | D2, Control and state copy |
+| Settings save success | **Decided** — No announcement. The updated control shows the saved value. | D2, Control and state copy |
 | Export action | **Sourced** — “Export my data” | D2, Settings, Export |
-| Export progress | **OPEN** — Approve an export-in-progress label. | D2, Control and state copy |
-| Export failure | **OPEN** — Approve wording when a usable export cannot be produced. | D2, Control and state copy |
-| Export retry | **OPEN** — Decide the retry affordance and label. | D2, Control and state copy |
-| Export success | **OPEN** — Approve the result announcement for a completed export. | D2, Settings, Export; Control and state copy |
+| Export progress | **Decided** — “Exporting…” | D2, Control and state copy |
+| Export failure | **Decided** — “Could not export your data.” | D2, Control and state copy |
+| Export retry | **Decided** — “Try again”. | D2, Control and state copy |
+| Export success | **Decided** — “Export saved.” | D2, Settings, Export; Control and state copy |
 | Bulk delete confirmation title | **Sourced** — “Delete all ICC data?” | D2, Settings, Bulk deletion |
 | Bulk delete confirmation body | **Sourced** — “This permanently deletes your ICC records, queued data, audit and import records, caches and backups. Downloaded exports remain your responsibility.” | D2, Settings, Bulk deletion |
 | Typed confirmation prompt | **Sourced** — “Type DELETE to confirm” | D2, Settings, Bulk deletion |
 | Dismiss bulk delete | **Sourced** — “Cancel” | D2, Settings, Bulk deletion |
 | Confirm bulk delete | **Sourced** — “Delete my data” | D2, Settings, Bulk deletion |
-| Bulk delete progress | **OPEN** — Approve wording while removal is in progress. | D2, Control and state copy |
-| Bulk delete failure | **OPEN** — Approve wording for failed or incomplete removal. | D2, Settings, Bulk deletion; Control and state copy |
-| Bulk delete retry | **OPEN** — Decide the recovery action and label after failed or incomplete deletion. | D2, Settings, Bulk deletion |
-| Bulk delete success | **OPEN** — Approve wording for confirmed completion across the documented scope. | D2, Settings, Bulk deletion |
+| Bulk delete progress | **Decided** — “Deleting your data…” | D2, Control and state copy |
+| Bulk delete failure | **Decided** — “Could not delete all your data.” | D2, Settings, Bulk deletion; Control and state copy |
+| Bulk delete retry | **Decided** — “Try again”. Retry deletion of the records that remain. | D2, Settings, Bulk deletion |
+| Bulk delete success | **Decided** — “All your data was deleted.” | D2, Settings, Bulk deletion |
 
 Leave permission and optimisation values blank until read and timestamps blank until observed. The silence warning requires the documented threshold and uses the last acknowledged heartbeat. Catch-up sweeps still-active notifications and flushes the deduplicated queue. There is no confirmed filtered audit view. (D2, Settings and Capture thresholds; [settings.svg](screens/settings.svg), description.)
 
@@ -142,17 +142,17 @@ Leave permission and optimisation values blank until read and timestamps blank u
 | APK installed | **Sourced** — “This step is complete in the app.” | [onboarding.svg](screens/onboarding.svg), Step 1 |
 | Restricted-settings shortcut | **Sourced** — “Open App info” | D2, Onboarding |
 | Permission shortcut or repeat attempt | **Sourced** — “Open Notification Access” | D2, Onboarding |
-| Setup status loading | **OPEN** — Approve progress wording while checking permission or listener state. | D2, Control and state copy |
+| Setup status loading | **Decided** — “Checking setup…” | D2, Control and state copy |
 | Missing permission | **Sourced** — “Notification Access is missing.” | D2, Onboarding |
 | Manual fallback | **Sourced** — “Continue with manual paste” | D2, Onboarding |
-| Setup status read failure | **OPEN** — Approve wording when permission or listener state cannot be read. | D1, Onboarding; D2, Control and state copy |
-| Setup status read retry | **OPEN** — Decide the retry affordance and label if the return-from-settings check fails. | D1, Onboarding; D2, Control and state copy |
-| Setup action failure | **OPEN** — Approve wording when a setup shortcut or completion action fails. | D1, Onboarding; D2, Control and state copy |
-| Setup action retry | **OPEN** — Decide whether a failed setup action needs a separate retry control and approve any label. | D2, Control and state copy |
+| Setup status read failure | **Decided** — “Could not check setup status.” | D1, Onboarding; D2, Control and state copy |
+| Setup status read retry | **Decided** — “Retry”. Re-check permission and listener state. | D1, Onboarding; D2, Control and state copy |
+| Setup action failure | **Decided** — “Could not complete this step.” | D1, Onboarding; D2, Control and state copy |
+| Setup action retry | **Decided** — Yes. “Try again” re-attempts the shortcut or completion action. | D2, Control and state copy |
 | Granted-access completion action | **Sourced** — “Finish setup” | D2, Onboarding |
-| Setup completion or recovery announcement | **OPEN** — Decide whether entry to Timeline after setup needs an announcement and approve any wording. | D2, Onboarding; Control and state copy |
-| Disconnected listener recovery | **OPEN** — Approve the explanation, in-flow action and outcome wording after verified disconnection. | D1, Onboarding; D2, Control and state copy |
-| Device-specific recovery instructions | **OPEN** — Approve per-device steps for battery Unrestricted, Autostart and locking in Recents after an observed background failure, where supported. | D2, Onboarding |
+| Setup completion or recovery announcement | **Decided** — No announcement. Opening Timeline is the confirmation. | D2, Onboarding; Control and state copy |
+| Disconnected listener recovery | **Decided** — Explanation: “Listener disconnected. Notifications are not being captured.” Action: “Reconnect listener”. Outcome: “Listener connected.” | D1, Onboarding; D2, Control and state copy |
+| Device-specific recovery instructions | **Decided** — Battery: “Set battery use to Unrestricted.” Autostart: “Turn on Autostart for ICC.” Recents: “Lock ICC in Recents so it stays running.” Show each step only where the device supports it, and only after an observed background failure. | D2, Onboarding |
 
 Show the disclosure before requesting access. Granting permission enables setup completion. Missing access leaves the manual fallback available. Before the first observation, leave health values blank. Onboarding has no item list, filter, Stage 2 save endpoint or delete action. (D1 and D2, Onboarding.)
 
