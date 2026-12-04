@@ -108,7 +108,6 @@
   <path d="M15 14A7 7 0 0 1 8 4a7 7 0 1 0 7 10z" fill="none" stroke="#21186C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="538" class="body">Quiet hours · 11 PM–7 AM</text>
-  <text x="66" y="553" class="meta">See Day 2 capture thresholds</text>
   <path d="M66 566h292" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="32" y="573" width="24" height="24" rx="7" fill="#E3DFFF"/>
   <g transform="translate(36 577) scale(.8)">

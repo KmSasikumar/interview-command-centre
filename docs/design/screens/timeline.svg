@@ -40,10 +40,10 @@
   <text x="30" y="151" class="label accent">Needs a date</text>
   <path d="M125 143l4 4-4 4" fill="none" stroke="#474653" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="16" y="199" class="section overdue">Overdue</text>
-  <rect x="16" y="211" width="358" height="131" rx="16" fill="none" stroke="#4F46E5" opacity=".30" stroke-width="2" filter="url(#hero-glow)"/>
-  <rect x="16" y="212" width="358" height="131" rx="16" fill="#D7D2E4"/>
-  <rect x="16" y="211" width="358" height="131" rx="16" fill="#EEE9FF"/>
-  <rect x="16" y="227" width="3" height="99" rx="1.5" fill="#4F46E5"/>
+  <rect x="16" y="211" width="358" height="156" rx="16" fill="none" stroke="#4F46E5" opacity=".30" stroke-width="2" filter="url(#hero-glow)"/>
+  <rect x="16" y="212" width="358" height="156" rx="16" fill="#D7D2E4"/>
+  <rect x="16" y="211" width="358" height="156" rx="16" fill="#EEE9FF"/>
+  <rect x="16" y="227" width="3" height="124" rx="1.5" fill="#4F46E5"/>
   <text x="32" y="242" class="heading">Violet Lantern Works</text>
   <text x="32" y="264" class="meta">QA Intern · interview</text>
   <text x="32" y="290" class="body">Event time · 18 Apr 2031, 15:00 IST</text>
@@ -51,8 +51,12 @@
   <text x="32" y="319" class="accent overdue">Time reached</text>
   <rect x="274" y="302" width="92" height="25" rx="12.5" fill="#E5E3EC"/>
   <text x="358" y="319" class="meta missing" text-anchor="end">Missing link</text>
+  <rect x="147" y="334" width="110" height="25" rx="12.5" fill="#E5E3EC"/>
+  <text x="155" y="351" class="meta missing">Missing channel</text>
+  <rect x="265" y="334" width="101" height="25" rx="12.5" fill="#E5E3EC"/>
+  <text x="273" y="351" class="meta missing">Missing status</text>
   <text x="16" y="382" class="section">20 May 2031</text>
-  <rect x="16" y="394" width="358" height="176" rx="16" fill="#F3F1FA"/>
+  <rect x="16" y="394" width="358" height="199" rx="16" fill="#F3F1FA"/>
   <text x="32" y="424" class="heading">Paper Comet Labs</text>
   <text x="32" y="447" class="meta">assessment · indeed</text>
   <text x="32" y="474" class="body">Deadline · 20 May 2031, 18:00 IST</text>
@@ -63,6 +67,10 @@
   <rect x="32" y="517" width="326" height="38" rx="10" fill="#E3DFFF"/>
   <path d="M48 540h12l-2-3v-4a4 4 0 0 0-8 0v4zm4 3h4" fill="none" stroke="#474653" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="70" y="541" class="label accent">Reminder · Deadline in 24 hours</text>
+  <rect x="24" y="561" width="92" height="25" rx="12.5" fill="#E5E3EC"/>
+  <text x="32" y="578" class="meta missing">Missing role</text>
+  <rect x="124" y="561" width="101" height="25" rx="12.5" fill="#E5E3EC"/>
+  <text x="132" y="578" class="meta missing">Missing status</text>
   <text x="16" y="609" class="section">Undated</text>
   <rect x="16" y="621" width="358" height="119" rx="16" fill="#F3F1FA"/>
   <text x="32" y="651" class="heading">Indigo Teacup Studio</text>
@@ -70,6 +78,10 @@
   <text x="32" y="701" class="body">Event time · Needs confirmation</text>
   <rect x="24" y="708" width="92" height="25" rx="12.5" fill="#E5E3EC"/>
   <text x="32" y="725" class="meta missing">Missing link</text>
+  <rect x="124" y="708" width="110" height="25" rx="12.5" fill="#E5E3EC"/>
+  <text x="132" y="725" class="meta missing">Missing channel</text>
+  <rect x="242" y="708" width="101" height="25" rx="12.5" fill="#E5E3EC"/>
+  <text x="250" y="725" class="meta missing">Missing status</text>
   <rect x="226" y="766" width="148" height="52" rx="26" fill="#D7D2E4"/>
   <rect x="226" y="765" width="148" height="52" rx="26" fill="#4F46E5"/>
   <path d="M245 791h14m-7-7v14" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>

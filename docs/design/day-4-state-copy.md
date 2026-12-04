@@ -34,7 +34,7 @@ Writes and deletion are handled in Item detail or Paste Inbox. After deletion fr
 | Blank entry | **Sourced** — “Raw invite” | D2, Control and state copy |
 | Unset channel | **Sourced** — “Channel (optional)” | D2, Control and state copy |
 | Input rejected as `INVALID_INPUT` | **Sourced** — “Request input is invalid.” | S2 §2, Exact error bodies |
-| Inline validation | **Decided** — Blank or whitespace-only text: “Paste the invite text.” Over 20,000 characters: “Invite must be under 20,000 characters.” NUL: “Invite contains an unsupported character.” Invalid channel: “Choose a channel from the list.” | S2 §2, Validation; D2, Control and state copy |
+| Inline validation | **Corrected (Day 6)** — Blank or whitespace-only text: “Paste the invite text.” Over 20,000 Unicode code points: “Invite must be 20,000 characters or fewer.” NUL: “Invite contains an unsupported character.” Invalid channel: “Choose a channel from the list.” | S2 §2, Validation; D2, Control and state copy |
 | Request-size rejection | **Sourced** — “Request body exceeds 256 KiB.” | S2 §2, Exact error bodies |
 | Save returns `INTERNAL_ERROR` | **Sourced** — “An unexpected error occurred.” | S2 §2, Exact error bodies |
 | Save request fails outside the defined API response | **Decided** — “Could not save the invite.” | D2, Control and state copy |
@@ -65,7 +65,7 @@ Start with a blank paste and channel. Retain both on failure. The create respons
 | Fact-edit affordance | **Decided** — Enter: “Edit”. Save: “Save”. Clear: “Clear”. | S2 §3, Item detail + prep notes; D2, Control and state copy |
 | Clear status | **Sourced** — “Clear status” | D2, Control and state copy |
 | Candidate source helper | **Sourced** — “Confirmed choices use source “user”.” | [item-detail.svg](screens/item-detail.svg), Link candidate helper |
-| Candidate confirmation | **Decided** — No separate confirmation control. Tapping a candidate selects and saves it at once. | D2, Control and state copy |
+| Candidate confirmation | **Corrected (Day 6)** — Tapping a complete candidate selects and saves it at once. A null-valued candidate is evidence for manual completion (for example, “Friday 3 PM”). Tapping it opens manual completion without saving. | S2 §§3, 5; D1, Item detail + prep notes; D2, Item detail and missing facts |
 | Stored link opening | **Decided** — “Open link” | S2 §5, Parser rules; D2, Control and state copy |
 | Save success | **Decided** — Yes, one shared announcement: “Saved.” | D2, Control and state copy |
 | Delete confirmation title | **Sourced** — “Delete item?” | D2, Item detail and missing facts |
@@ -84,7 +84,7 @@ There is no filtered list. Keep unresolved fields blank. After successful deleti
 | State or action | Copy or decision | Source |
 | --- | --- | --- |
 | Loading missing-facts list | **Decided** — “Loading items…” | D2, Control and state copy |
-| Empty / no matches for `view=missing` | **Decided** — “No items need a date.” | D2, Control and state copy; S2 §2, GET /api/items |
+| Empty / no matches for `view=missing` | **Corrected (Day 6)** — “No items have missing facts.” | D2, Control and state copy; S2 §§2–3, GET /api/items and Needs a date / missing facts |
 | Read returns `INTERNAL_ERROR` | **Sourced** — “An unexpected error occurred.” | S2 §2, Exact error bodies |
 | Other read failure | **Decided** — “Could not load items.” | D2, Control and state copy |
 | Read retry | **Decided** — “Retry” | D2, Control and state copy |
@@ -129,7 +129,7 @@ The view itself is the missing-facts filter. Save and delete run in Item detail.
 | Bulk delete progress | **Decided** — “Deleting your data…” | D2, Control and state copy |
 | Bulk delete failure | **Decided** — “Could not delete all your data.” | D2, Settings, Bulk deletion; Control and state copy |
 | Bulk delete retry | **Decided** — “Try again”. Retry deletion of the records that remain. | D2, Settings, Bulk deletion |
-| Bulk delete success | **Decided** — “All your data was deleted.” | D2, Settings, Bulk deletion |
+| Bulk delete success | **Corrected (Day 6)** — “Your ICC-managed data was deleted.” | D2, Settings, Bulk deletion |
 
 Leave permission and optimisation values blank until read and timestamps blank until observed. The silence warning requires the documented threshold and uses the last acknowledged heartbeat. Catch-up sweeps still-active notifications and flushes the deduplicated queue. There is no confirmed filtered audit view. (D2, Settings and Capture thresholds; [settings.svg](screens/settings.svg), description.)
 
@@ -152,7 +152,7 @@ Leave permission and optimisation values blank until read and timestamps blank u
 | Granted-access completion action | **Sourced** — “Finish setup” | D2, Onboarding |
 | Setup completion or recovery announcement | **Decided** — No announcement. Opening Timeline is the confirmation. | D2, Onboarding; Control and state copy |
 | Disconnected listener recovery | **Decided** — Explanation: “Listener disconnected. Notifications are not being captured.” Action: “Reconnect listener”. Outcome: “Listener connected.” | D1, Onboarding; D2, Control and state copy |
-| Device-specific recovery instructions | **Decided** — Battery: “Set battery use to Unrestricted.” Autostart: “Turn on Autostart for ICC.” Recents: “Lock ICC in Recents so it stays running.” Show each step only where the device supports it, and only after an observed background failure. | D2, Onboarding |
+| Device-specific recovery instructions | **Corrected (Day 6)** — Battery: “Set battery use to Unrestricted.” Autostart: “Turn on Autostart for ICC.” Recents: “If ICC has had a background failure and your device supports it, lock ICC in Recents.” Show each step only where the device supports it, and only after an observed background failure. | D2, Onboarding |
 
 Show the disclosure before requesting access. Granting permission enables setup completion. Missing access leaves the manual fallback available. Before the first observation, leave health values blank. Onboarding has no item list, filter, Stage 2 save endpoint or delete action. (D1 and D2, Onboarding.)
 

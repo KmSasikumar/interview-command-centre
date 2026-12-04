@@ -65,3 +65,10 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - **Record note**: the 63 copy wordings were decided 2 Dec by a Muse Spark subagent, not in Codex and not by the owner — today's Codex session verified them against their grounding sources instead of re-deciding them (58 verified, 5 failed and returned to the owner). The first Codex run today used a read-only sandbox and wrote nothing (same pattern as 1–2 Dec); the resumed run with workspace-write wrote the review. 63,540 + 77,783 tokens.
 - **Committed + pushed**: `stage-2: design day 5 — final design review, gate checklist` (review + evidence/daily logs); the uncommitted 30 Nov stage-plan schedule update committed separately. Remote HEAD verified after push.
 - **Next (Day 6, 4 Dec)**: owner decisions on the 5 failed copy wordings, Timeline precedence, and the 2 behaviour gaps; fix the 5 wireframe mismatches; owner agreement = the Design gate (due by 7 Dec). Build starts 7 Dec.
+
+## 4 Dec — Design, day 6
+
+- **Design fixes applied** (Codex, gpt-6.2-sol, session 01a23f39-5a19-7b02-b1cd-7a0df97ffbbb). Added the missing Timeline flags, cleared the optional event-time row in Item detail and removed the Quiet hours document reference. Corrected five Day 4 copy rows. Candidate save scope and missing-view scope are resolved. [Day 6 design fixes](../design/day-6-design-fixes.md)
+- **Design gate unmet.** Owner agreement is owed. Timeline precedence, companion check-in transport, the post-save Back path and Friday 3 PM illustration coverage are open for sign-off. [Owner decisions](../design/day-6-owner-decisions.md)
+- **Verification.** All six SVGs parsed at 390×844. The three untouched SVGs matched their original SHA-256 checksums. Regenerated the three affected PNGs and checked the workspace manifest. The scaffold has no npm test suite. No commit or push was made. 44,370 tokens.
+- **Next (7 Dec).** Owner sign-off is due. Build is scheduled for 7–17 Dec.

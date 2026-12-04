@@ -34,7 +34,6 @@
   <text x="185" y="112" class="meta">parser</text>
   <text x="32" y="138" class="meta">Role · Missing</text>
   <path d="M32 153h326" fill="none" stroke="#D7D2E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="32" y="177" class="meta">Event time · Missing</text>
   <text x="32" y="205" class="body">Deadline · 20 May 2031, 18:00 IST</text>
   <text x="358" y="205" class="meta" text-anchor="end">parser</text>
   <text x="32" y="233" class="body">Channel · Indeed</text>
