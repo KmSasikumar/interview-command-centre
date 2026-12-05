@@ -72,3 +72,10 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - **Design gate unmet.** Owner agreement is owed. Timeline precedence, companion check-in transport, the post-save Back path and Friday 3 PM illustration coverage are open for sign-off. [Owner decisions](../design/day-6-owner-decisions.md)
 - **Verification.** All six SVGs parsed at 390×844. The three untouched SVGs matched their original SHA-256 checksums. Regenerated the three affected PNGs and checked the workspace manifest. The scaffold has no npm test suite. No commit or push was made. 44,370 tokens.
 - **Next (7 Dec).** Owner sign-off is due. Build is scheduled for 7–17 Dec.
+
+## 5 Dec — Design, gate readiness
+
+- **Gate readiness recorded** (Codex, gpt-6.2-sol, session 01a2445c-6835-7ee1-a898-60f3533275e7). Verified the five wireframe and five copy corrections in committed Day 6 and inventoried 30 untracked files. The v3 prompt contains only placeholder credentials. No real secret was found. [Gate status](../design/day-6-gate-status-5dec.md)
+- **Design gate unmet.** Design work is complete and owner sign-off is the only remaining item before Build. All five sign-off entries remain open. [Owner decisions](../design/day-6-owner-decisions.md)
+- **Verification.** All six SVGs parsed at 390×844. Three PNGs matched fresh renders pixel for pixel and three 2× PNGs matched on visual comparison. The workspace manifest showed only the new gate note and these two log appends. The scaffold has no npm test suite. No npm tests, commit or push.
+- **Next (7 Dec).** Owner sign-off is due. Build is scheduled for 7–17 Dec.
