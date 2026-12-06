@@ -79,3 +79,10 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - **Design gate unmet.** Design work is complete and owner sign-off is the only remaining item before Build. All five sign-off entries remain open. [Owner decisions](../design/day-6-owner-decisions.md)
 - **Verification.** All six SVGs parsed at 390×844. Three PNGs matched fresh renders pixel for pixel and three 2× PNGs matched on visual comparison. The workspace manifest showed only the new gate note and these two log appends. The scaffold has no npm test suite. No npm tests, commit or push.
 - **Next (7 Dec).** Owner sign-off is due. Build is scheduled for 7–17 Dec.
+
+## 6 Dec — Design, day 6 close-out
+
+- **Design close-out recorded** (Codex, gpt-6.2-sol, session 01a24983-2739-7342-80b6-c0db1913003c, 49,365 tokens). The scheduled Design phase closes today. The five wireframe and five copy corrections are present in committed HEAD `bb35a42`. [Gate status](../design/day-6-gate-status-6dec.md)
+- **Design gate NOT MET.** No owner sign-off is recorded. All five entries remain open and are due 7 Dec. [Owner decisions](../design/day-6-owner-decisions.md)
+- **Verification.** All six committed SVGs parsed at 390×844. The tracked tree was initially clean, with 17 pre-existing untracked files. SHA-256 verified all 35 tracked files outside the two log appends. The docs-only scaffold has no `package.json` or npm test suite. No npm tests, commit or push.
+- **Next (7 Dec).** Build is scheduled for 7–17 Dec. Items 2 and 3 have a documented Defer to Build option for the owner to choose. Items 1, 4 and 5 require the owner's call and must not be defaulted.
