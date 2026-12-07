@@ -86,3 +86,9 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - **Design gate NOT MET.** No owner sign-off is recorded. All five entries remain open and are due 7 Dec. [Owner decisions](../design/day-6-owner-decisions.md)
 - **Verification.** All six committed SVGs parsed at 390×844. The tracked tree was initially clean, with 17 pre-existing untracked files. SHA-256 verified all 35 tracked files outside the two log appends. The docs-only scaffold has no `package.json` or npm test suite. No npm tests, commit or push.
 - **Next (7 Dec).** Build is scheduled for 7–17 Dec. Items 2 and 3 have a documented Defer to Build option for the owner to choose. Items 1, 4 and 5 require the owner's call and must not be defaulted.
+
+## 7 Dec — Build, day 1
+
+- **Design gate STILL NOT MET.** Owner sign-off remains outstanding. All five sign-off items are open and 0 of 10 confirmations are ticked. Local Git history ends at a1586b8. [7 Dec gate status](../design/day-6-gate-status-7dec.md)
+- **Stage 3 blocked pending owner sign-off.** Once agreed, get the backend live on Railway with a persistent volume and pass the restart test, then build the app shell and Timeline. Build is scheduled for 7–17 Dec with 18 Dec as buffer. Each day waiting uses one scheduled build day.
+- **Session record.** Codex, gpt-6.2-sol, session 01a24ea8-9af4-70c3-aec5-c797f59b42e7, 37,356 tokens (per CLI output). No tests, commit or push.
