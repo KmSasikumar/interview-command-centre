@@ -84,7 +84,7 @@ There is no filtered list. Keep unresolved fields blank. After successful deleti
 | State or action | Copy or decision | Source |
 | --- | --- | --- |
 | Loading missing-facts list | **Decided** — “Loading items…” | D2, Control and state copy |
-| Empty / no matches for `view=missing` | **Corrected (Day 6)** — “No items have missing facts.” | D2, Control and state copy; S2 §§2–3, GET /api/items and Needs a date / missing facts |
+| Empty / no matches for `view=missing` | **Corrected (Day 6)** — “No items have missing facts.” → owner-approved alignment 8 Dec 2026: “No items need a date or have other missing facts.” | D2, Control and state copy; S2 §§2–3, GET /api/items and Needs a date / missing facts |
 | Read returns `INTERNAL_ERROR` | **Sourced** — “An unexpected error occurred.” | S2 §2, Exact error bodies |
 | Other read failure | **Decided** — “Could not load items.” | D2, Control and state copy |
 | Read retry | **Decided** — “Retry” | D2, Control and state copy |
