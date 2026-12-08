@@ -92,3 +92,10 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - **Design gate STILL NOT MET.** Owner sign-off remains outstanding. All five sign-off items are open and 0 of 10 confirmations are ticked. Local Git history ends at a1586b8. [7 Dec gate status](../design/day-6-gate-status-7dec.md)
 - **Stage 3 blocked pending owner sign-off.** Once agreed, get the backend live on Railway with a persistent volume and pass the restart test, then build the app shell and Timeline. Build is scheduled for 7–17 Dec with 18 Dec as buffer. Each day waiting uses one scheduled build day.
 - **Session record.** Codex, gpt-6.2-sol, session 01a24ea8-9af4-70c3-aec5-c797f59b42e7, 37,356 tokens (per CLI output). No tests, commit or push.
+
+## 8 Dec — Build, day 2
+
+- **Design gate STILL NOT MET.** Section 5 has 0 ticked and 10 unticked confirmations. HEAD is `1d516f5`, with zero later commits in available Git history. No owner decision is recorded for any of the five sign-off items. [8 Dec gate status](../design/day-6-gate-status-8dec.md)
+- **Stage 3 remains blocked.** Nine scheduled build days remain after today (9–17 Dec inclusive), with 18 Dec as buffer. On owner sign-off, get the backend live on Railway with a persistent volume and pass the restart test, then build the app shell and Timeline.
+- **Session record.** Codex, gpt-6.2-sol, session 01a253e4-1816-7121-a82a-d48ebd9df1d8, 26,138 tokens (per CLI output; session note said unavailable — parent correction). No npm tests, commit or push.
+- **Run note.** The first Codex exec attempt stalled ~28 min on stdin ("Reading additional input from stdin...") and was killed; re-run with stdin closed (`</dev/null`) completed in ~82 s. Same stdin-close fix applies to future runs.
