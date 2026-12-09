@@ -1,4 +1,14 @@
-import { db, appSettingsTable } from "@workspace/db";
+import { db, appSettingsTable, interviewItemsTable } from "@workspace/db";
+import { sql } from "drizzle-orm";
+
+const LEGACY_SAMPLE_HASHES = [
+  "a682bb2d1c81e8e639151f9044606e7a",
+  "d8446584ba6dca1805ccff6877410cf6",
+  "fa0cfc86688a88573085bb69934776bc",
+  "a6b4aceada9612b009d58143aefe8ded",
+];
+
+let initPromise: Promise<void> | null = null;
 
 export async function ensureDefaultSettings() {
   const existing = await db.select().from(appSettingsTable).limit(1);
@@ -29,5 +39,21 @@ export async function ensureDefaultSettings() {
 }
 
 export async function seedInitialDataIfEmpty() {
-  await ensureDefaultSettings();
+  if (!initPromise) {
+    initPromise = (async () => {
+      await ensureDefaultSettings();
+      await db
+        .delete(interviewItemsTable)
+        .where(
+          sql`md5(${interviewItemsTable.rawInvite}) IN (${sql.join(
+            LEGACY_SAMPLE_HASHES.map((h) => sql`${h}`),
+            sql`, `,
+          )})`,
+        );
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
 }

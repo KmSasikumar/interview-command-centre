@@ -107,7 +107,7 @@ export function ItemDetailContent({ id, onDeleted, embedded = false }: { id: num
   );
 
   return (
-    <div className={cn("space-y-4", embedded ? "p-6 max-w-3xl" : "px-4")}>
+    <div className={cn("space-y-4", embedded ? "p-4 lg:p-6 max-w-3xl" : "px-4")}>
       <div className={cn("rise rounded-[20px] p-5", done ? "bg-muted" : "bg-[hsl(254_60%_94%)]")}>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

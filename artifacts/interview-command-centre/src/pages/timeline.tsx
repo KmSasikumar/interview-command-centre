@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "wouter";
 import { Settings, ClipboardPaste, CalendarX2, ChevronDown, BellRing, Clock, Hourglass, Inbox, ShieldCheck } from "lucide-react";
 import { useListItems, useGetTimelineSummary, type InterviewItem } from "@workspace/api-client-react";
 import { cn } from "@/lib/utils";
@@ -108,7 +108,7 @@ export default function Timeline() {
   const [type, setType] = useState<string>();
   const [doneOpen, setDoneOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [, navigate] = useLocation();
+  const detailRef = useRef<HTMLElement | null>(null);
   const now = useNow();
   const params = { channel, status, type };
   const { data: items, isLoading, isError, refetch } = useListItems(params);
@@ -138,10 +138,11 @@ export default function Timeline() {
   }, [orderedItems, selectedId]);
 
   const handleSelectItem = (id: number) => {
-    if (window.innerWidth >= 1024) {
-      setSelectedId(id);
-    } else {
-      navigate(`/items/${id}`);
+    setSelectedId(id);
+    if (window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
   };
 
@@ -304,7 +305,7 @@ export default function Timeline() {
           )}
         </aside>
 
-        <main className="hidden lg:block w-full bg-card/35">
+        <main ref={detailRef} className={cn("w-full bg-card/35 border-t lg:border-t-0 border-border/70 pb-24 lg:pb-8", selectedId == null && "hidden lg:block")}>
           {selectedId != null ? (
             <ItemDetailContent id={selectedId} embedded onDeleted={() => setSelectedId(null)} />
           ) : (
