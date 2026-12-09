@@ -8,6 +8,7 @@ import {
   getGetTimelineSummaryQueryKey,
   getGetItemQueryKey,
   getExportDataQueryKey,
+  type InterviewItem,
 } from "@workspace/api-client-react";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,22 @@ export const STATUSES = ["Scheduled", "Pending", "Done"];
 
 export function isDone(status: string) {
   return status.toLowerCase() === "done";
+}
+
+export function itemDisplayMeta(it: Pick<InterviewItem, "company" | "role">) {
+  const hasCompany = Boolean(it.company && it.company.trim());
+  const hasRole = Boolean(it.role && it.role.trim());
+  return {
+    title: hasCompany ? it.company!.trim() : "Needs confirmation",
+    subtitle: hasRole
+      ? it.role!.trim()
+      : hasCompany
+        ? "Role needs confirmation"
+        : "Edit to confirm company and role",
+    needsIdentity: !hasCompany || !hasRole,
+    hasCompany,
+    hasRole,
+  };
 }
 
 export function useInvalidateItems() {
@@ -65,14 +82,15 @@ export function toLocalInput(iso: string | null) {
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
+
 export function fromLocalInput(v: string) {
   return v ? new Date(v).toISOString() : null;
 }
 
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
-    <div className="min-h-[100dvh] w-full flex justify-center">
-      <div className="w-full max-w-[460px] min-h-[100dvh] relative bg-background/70 sm:border-x border-border/60 sm:shadow-xl pb-28">
+    <div className="min-h-[100dvh] w-full bg-background">
+      <div className={cn("w-full min-h-[100dvh] relative pb-24 lg:pb-12", !wide && "max-w-3xl mx-auto")}>
         {children}
       </div>
     </div>
@@ -81,7 +99,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
 export function BackBar({ title, right }: { title: string; right?: ReactNode }) {
   return (
-    <header className="sticky top-0 z-20 flex items-center gap-2 px-3 py-3 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-20 flex items-center gap-2 px-4 py-3.5 bg-background/90 backdrop-blur-md border-b border-border/60 mb-4">
       <Link href="/" data-testid="link-back" className="h-10 w-10 grid place-items-center rounded-full hover:bg-secondary transition-colors">
         <ArrowLeft className="h-5 w-5" />
       </Link>
@@ -115,10 +133,6 @@ export function FlagBadge({ flag }: { flag: string }) {
   );
 }
 
-export function Missing() {
-  return <span className="text-muted-foreground/70 italic">Blank</span>;
-}
-
 export function SourceTag({ source }: { source?: string | null }) {
   if (!source) return null;
   return (
@@ -133,7 +147,7 @@ export function Empty({ icon, title, body, action }: { icon: ReactNode; title: s
     <div className="rise surface mx-4 mt-6 p-8 text-center flex flex-col items-center gap-3">
       <div className="h-14 w-14 rounded-2xl tonal grid place-items-center text-primary">{icon}</div>
       <h2 className="font-display text-xl">{title}</h2>
-      <p className="text-sm text-muted-foreground max-w-[280px]">{body}</p>
+      <p className="text-sm text-muted-foreground max-w-[320px]">{body}</p>
       {action}
     </div>
   );

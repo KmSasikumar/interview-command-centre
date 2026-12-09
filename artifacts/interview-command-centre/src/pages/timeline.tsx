@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
-import { Link } from "wouter";
-import { Settings, ClipboardPaste, CalendarX2, ChevronDown, BellRing, Clock, Hourglass, Inbox } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation } from "wouter";
+import { Settings, ClipboardPaste, CalendarX2, ChevronDown, BellRing, Clock, Hourglass, Inbox, ShieldCheck } from "lucide-react";
 import { useListItems, useGetTimelineSummary, type InterviewItem } from "@workspace/api-client-react";
 import { cn } from "@/lib/utils";
-import { CHANNELS, TYPES, STATUSES, isDone, fmtDate, countdown, useNow, Shell, Chip, FlagBadge, Empty, SkeletonCards, ErrorCard } from "@/lib/ui";
+import { CHANNELS, TYPES, STATUSES, isDone, itemDisplayMeta, fmtDate, countdown, useNow, Chip, FlagBadge, Empty, SkeletonCards, ErrorCard } from "@/lib/ui";
+import { ItemDetailContent } from "@/components/item-detail-panel";
 
 type Group = "overdue" | "today" | "future" | "undated";
 
@@ -16,44 +17,77 @@ function groupOf(it: InterviewItem, now: number): Group {
   return d.getTime() < now ? "overdue" : "future";
 }
 
-function ItemRow({ it, now, tone, i }: { it: InterviewItem; now: number; tone: Group | "done"; i: number }) {
+function ItemRow({
+  it,
+  now,
+  tone,
+  i,
+  selected,
+  onSelect,
+}: {
+  it: InterviewItem;
+  now: number;
+  tone: Group | "done";
+  i: number;
+  selected: boolean;
+  onSelect: (id: number) => void;
+}) {
   const when = it.eventTime ?? it.deadline;
   const cd = countdown(when, now);
+  const meta = itemDisplayMeta(it);
+
   return (
-    <Link
-      href={`/items/${it.id}`}
+    <button
+      type="button"
+      onClick={() => onSelect(it.id)}
       data-testid={`card-item-${it.id}`}
-      style={{ animationDelay: `${i * 50}ms` }}
+      style={{ animationDelay: `${i * 40}ms` }}
       className={cn(
-        "rise block relative overflow-hidden rounded-[20px] p-4 pl-5 transition-all active:scale-[0.99] hover:-translate-y-0.5",
+        "rise w-full text-left block relative overflow-hidden rounded-[20px] p-4 pl-5 transition-all active:scale-[0.99] hover:-translate-y-0.5",
         tone === "overdue" && "bg-[hsl(356_70%_97%)] shadow-md ring-1 ring-[hsl(356_60%_88%)]",
         tone === "today" && "bg-[hsl(254_60%_95%)] shadow-sm",
         (tone === "future" || tone === "undated") && "surface",
         tone === "done" && "bg-muted/70 opacity-70",
+        selected && "lg:ring-2 lg:ring-primary lg:shadow-md",
       )}
     >
       {tone === "overdue" && <span className="absolute left-0 top-0 bottom-0 w-1.5 bg-destructive" />}
       {tone === "today" && <span className="absolute left-0 top-0 bottom-0 w-1.5 bg-primary" />}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-semibold truncate" data-testid={`text-company-${it.id}`}>{it.company ?? <span className="text-muted-foreground italic font-normal">Company blank</span>}</p>
-          <p className="text-sm text-muted-foreground truncate">{it.role ?? <span className="italic">Role blank</span>}</p>
+          <p className={cn("font-semibold truncate", !meta.hasCompany && "text-[hsl(30_70%_30%)]")} data-testid={`text-company-${it.id}`}>
+            {meta.title}
+          </p>
+          <p className="text-sm text-muted-foreground truncate">{meta.subtitle}</p>
         </div>
         {cd && (
-          <span className={cn("shrink-0 font-mono-ui text-xs rounded-full px-2.5 py-1", tone === "overdue" ? "bg-destructive text-destructive-foreground" : tone === "today" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground")}>
+          <span
+            className={cn(
+              "shrink-0 font-mono-ui text-xs rounded-full px-2.5 py-1",
+              tone === "overdue"
+                ? "bg-destructive text-destructive-foreground"
+                : tone === "today"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary text-secondary-foreground",
+            )}
+          >
             {cd}
           </span>
         )}
       </div>
       <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-medium">
-        {[it.channel, it.type, it.status].map((v, k) => (
-          <span key={k} className="rounded-full bg-card/80 border border-border px-2 py-0.5 text-foreground/75">{v ?? "—"}</span>
+        {[it.channel, it.type, it.status].filter(Boolean).map((v, k) => (
+          <span key={k} className="rounded-full bg-card/80 border border-border px-2 py-0.5 text-foreground/75">
+            {v}
+          </span>
         ))}
       </div>
-      <div className="mt-2.5 space-y-1 text-[13px]">
-        {it.eventTime && <p className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-primary" /> Event · {fmtDate(it.eventTime)}</p>}
-        {it.deadline && <p className="flex items-center gap-1.5"><Hourglass className="h-3.5 w-3.5 text-primary" /> Deadline · {fmtDate(it.deadline)}</p>}
-      </div>
+      {(it.eventTime || it.deadline) && (
+        <div className="mt-2.5 space-y-1 text-[13px]">
+          {it.eventTime && <p className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-primary" /> Event · {fmtDate(it.eventTime)}</p>}
+          {it.deadline && <p className="flex items-center gap-1.5"><Hourglass className="h-3.5 w-3.5 text-primary" /> Deadline · {fmtDate(it.deadline)}</p>}
+        </div>
+      )}
       {it.reminderStrip && (
         <p className="mt-2.5 flex items-center gap-1.5 rounded-xl bg-[hsl(168_45%_92%)] text-[hsl(168_60%_22%)] px-3 py-1.5 text-xs font-medium">
           <BellRing className="h-3.5 w-3.5" /> {it.reminderStrip}
@@ -62,7 +96,7 @@ function ItemRow({ it, now, tone, i }: { it: InterviewItem; now: number; tone: G
       {it.missingFlags.length > 0 && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">{it.missingFlags.map((f) => <FlagBadge key={f} flag={f} />)}</div>
       )}
-    </Link>
+    </button>
   );
 }
 
@@ -73,6 +107,8 @@ export default function Timeline() {
   const [status, setStatus] = useState<string>();
   const [type, setType] = useState<string>();
   const [doneOpen, setDoneOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [, navigate] = useLocation();
   const now = useNow();
   const params = { channel, status, type };
   const { data: items, isLoading, isError, refetch } = useListItems(params);
@@ -86,77 +122,226 @@ export default function Timeline() {
     return g;
   }, [items, now]);
 
+  const orderedItems = useMemo(
+    () => [...groups.overdue, ...groups.today, ...groups.future, ...groups.undated, ...groups.done],
+    [groups],
+  );
+
+  useEffect(() => {
+    if (orderedItems.length === 0) {
+      setSelectedId(null);
+      return;
+    }
+    if (selectedId == null || !orderedItems.some((it) => it.id === selectedId)) {
+      setSelectedId(orderedItems[0].id);
+    }
+  }, [orderedItems, selectedId]);
+
+  const handleSelectItem = (id: number) => {
+    if (window.innerWidth >= 1024) {
+      setSelectedId(id);
+    } else {
+      navigate(`/items/${id}`);
+    }
+  };
+
   const toggle = (cur: string | undefined, v: string, set: (x?: string) => void) => set(cur === v ? undefined : v);
   const filtered = !!(channel || status || type);
   let idx = 0;
 
   return (
-    <Shell>
-      <header className="sticky top-0 z-20 px-4 pt-4 pb-3 bg-background/85 backdrop-blur-md">
-        <div className="flex items-center justify-between">
+    <div className="min-h-[100dvh] w-full bg-background flex flex-col">
+      <header className="sticky top-0 z-20 w-full border-b border-border/70 bg-background/90 backdrop-blur-md">
+        <div className="w-full px-4 lg:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-mono-ui text-[10px] uppercase tracking-[0.2em] text-primary">Your timeline</p>
             <h1 className="font-display text-[22px] leading-tight">Interview Command Centre</h1>
           </div>
-          <Link href="/settings" data-testid="link-settings" className="h-10 w-10 grid place-items-center rounded-full hover:bg-secondary transition-colors">
-            <Settings className="h-5 w-5" />
-          </Link>
+
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <Link
+              href="/needs-date"
+              data-testid="link-needs-date"
+              className="inline-flex items-center gap-2 h-9 pl-3 pr-1.5 rounded-full bg-[hsl(38_90%_92%)] text-[hsl(30_70%_28%)] text-sm font-semibold transition active:scale-95"
+            >
+              <CalendarX2 className="h-4 w-4" /> Needs a date
+              <span className="min-w-6 h-6 px-1.5 rounded-full bg-card grid place-items-center text-xs font-mono-ui" data-testid="text-needs-count">
+                {summary ? summary.needsReviewCount : "0"}
+              </span>
+            </Link>
+            {summary && (
+              <span className="hidden sm:inline text-xs text-muted-foreground">
+                {summary.overdueCount} overdue · {summary.todayCount} today · {summary.upcomingCount} ahead
+              </span>
+            )}
+            <Link
+              href="/paste"
+              data-testid="button-paste-invite-desktop"
+              className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-sm transition active:scale-95 hover:opacity-95"
+            >
+              <ClipboardPaste className="h-4 w-4" /> Paste invite
+            </Link>
+            <Link href="/settings" data-testid="link-settings" className="h-10 w-10 grid place-items-center rounded-full hover:bg-secondary transition-colors">
+              <Settings className="h-5 w-5" />
+            </Link>
+          </div>
         </div>
-        <div className="mt-3 flex items-center gap-2">
-          <Link href="/needs-date" data-testid="link-needs-date" className="inline-flex items-center gap-2 h-9 pl-3 pr-1.5 rounded-full bg-[hsl(38_90%_92%)] text-[hsl(30_70%_28%)] text-sm font-semibold transition active:scale-95">
-            <CalendarX2 className="h-4 w-4" /> Needs a date
-            <span className="min-w-6 h-6 px-1.5 rounded-full bg-card grid place-items-center text-xs font-mono-ui" data-testid="text-needs-count">{summary ? summary.needsReviewCount : "·"}</span>
-          </Link>
-          {summary && (
-            <span className="text-xs text-muted-foreground">{summary.overdueCount} overdue · {summary.todayCount} today · {summary.upcomingCount} ahead</span>
-          )}
-        </div>
-        <div className="mt-3 -mx-4 px-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          {CHANNELS.map((c) => <Chip key={c} testId={`chip-channel-${c}`} active={channel === c} onClick={() => toggle(channel, c, setChannel)}>{c}</Chip>)}
-        </div>
-        <div className="mt-1.5 -mx-4 px-4 flex gap-1.5 overflow-x-auto pb-1">
-          {STATUSES.map((s) => <Chip key={s} testId={`chip-status-${s}`} active={status === s} onClick={() => toggle(status, s, setStatus)}>{s}</Chip>)}
-          <span className="w-px bg-border mx-1 shrink-0" />
-          {TYPES.map((t) => <Chip key={t} testId={`chip-type-${t}`} active={type === t} onClick={() => toggle(type, t, setType)}>{t}</Chip>)}
-        </div>
+        {summary && (
+          <div className="sm:hidden px-4 pb-2 text-xs text-muted-foreground">
+            {summary.overdueCount} overdue · {summary.todayCount} today · {summary.upcomingCount} ahead
+          </div>
+        )}
       </header>
 
-      {isLoading ? <SkeletonCards n={4} /> : isError ? <ErrorCard onRetry={() => refetch()} /> : (items ?? []).length === 0 ? (
-        <Empty
-          icon={<Inbox className="h-7 w-7" />}
-          title={filtered ? "Nothing matches" : "A quiet timeline"}
-          body={filtered ? "No items fit these filters. Clear a chip to see more." : "Paste an invite and it lands here, with anything missing clearly flagged."}
-          action={!filtered ? <Link href="/paste" data-testid="link-empty-paste" className="mt-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center">Paste your first invite</Link> : undefined}
-        />
-      ) : (
-        <div className="px-4 space-y-6 mt-2">
-          {(["overdue", "today", "future", "undated"] as const).map((g) => groups[g].length > 0 && (
-            <section key={g} data-testid={`group-${g}`}>
-              <h2 className={cn("mb-2 px-1 text-xs font-bold uppercase tracking-[0.14em]", g === "overdue" ? "text-destructive" : g === "today" ? "text-primary" : "text-muted-foreground")}>
-                {LABELS[g]} <span className="font-mono-ui font-normal">· {groups[g].length}</span>
-              </h2>
-              <div className="space-y-2.5">{groups[g].map((it) => <ItemRow key={it.id} it={it} now={now} tone={g} i={idx++} />)}</div>
-            </section>
-          ))}
-          {groups.done.length > 0 && (
-            <section>
-              <button data-testid="button-toggle-done" onClick={() => setDoneOpen(!doneOpen)} className="w-full flex items-center justify-between px-4 h-11 rounded-2xl bg-muted/70 text-muted-foreground text-sm font-semibold">
-                Done · {groups.done.length}
-                <ChevronDown className={cn("h-4 w-4 transition-transform", doneOpen && "rotate-180")} />
-              </button>
-              {doneOpen && <div className="space-y-2.5 mt-2.5">{groups.done.map((it, i) => <ItemRow key={it.id} it={it} now={now} tone="done" i={i} />)}</div>}
-            </section>
-          )}
-        </div>
-      )}
+      <div className="flex-1 w-full lg:grid lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr]">
+        <aside className="w-full lg:border-r lg:border-border/70 lg:bg-background/60 pb-28 lg:pb-10">
+          <div className="px-4 pt-3 pb-2 space-y-2 border-b border-border/50">
+            <div className="flex gap-1.5 overflow-x-auto lg:flex-wrap no-scrollbar pb-0.5">
+              {CHANNELS.map((c) => (
+                <Chip key={c} testId={`chip-channel-${c}`} active={channel === c} onClick={() => toggle(channel, c, setChannel)}>
+                  {c}
+                </Chip>
+              ))}
+            </div>
+            <div className="flex gap-1.5 overflow-x-auto lg:flex-wrap no-scrollbar pb-0.5">
+              {STATUSES.map((s) => (
+                <Chip key={s} testId={`chip-status-${s}`} active={status === s} onClick={() => toggle(status, s, setStatus)}>
+                  {s}
+                </Chip>
+              ))}
+              <span className="w-px bg-border mx-1 shrink-0" />
+              {TYPES.map((t) => (
+                <Chip key={t} testId={`chip-type-${t}`} active={type === t} onClick={() => toggle(type, t, setType)}>
+                  {t}
+                </Chip>
+              ))}
+            </div>
+          </div>
 
-      <div className="fixed bottom-5 left-0 right-0 flex justify-center pointer-events-none z-30">
-        <div className="w-full max-w-[460px] flex justify-end px-5">
-          <Link href="/paste" data-testid="button-paste-invite" className="pointer-events-auto pop inline-flex items-center gap-2 h-14 px-6 rounded-2xl bg-primary text-primary-foreground font-semibold shadow-xl transition active:scale-95 hover:-translate-y-0.5">
-            <ClipboardPaste className="h-5 w-5" /> Paste invite
-          </Link>
-        </div>
+          {isLoading ? (
+            <SkeletonCards n={3} />
+          ) : isError ? (
+            <ErrorCard onRetry={() => refetch()} />
+          ) : (items ?? []).length === 0 ? (
+            <Empty
+              icon={<Inbox className="h-7 w-7" />}
+              title={filtered ? "Nothing matches" : "A quiet timeline"}
+              body={
+                filtered
+                  ? "No items fit these filters. Clear a chip to see more."
+                  : "Paste an invite from Gmail, LinkedIn, Indeed, Internshala or WhatsApp and it lands here with any missing facts clearly flagged."
+              }
+              action={
+                !filtered ? (
+                  <Link
+                    href="/paste"
+                    data-testid="link-empty-paste"
+                    className="mt-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center gap-2"
+                  >
+                    <ClipboardPaste className="h-4 w-4" /> Paste your first invite
+                  </Link>
+                ) : undefined
+              }
+            />
+          ) : (
+            <div className="px-4 space-y-6 mt-4">
+              {(["overdue", "today", "future", "undated"] as const).map(
+                (g) =>
+                  groups[g].length > 0 && (
+                    <section key={g} data-testid={`group-${g}`}>
+                      <h2
+                        className={cn(
+                          "mb-2 px-1 text-xs font-bold uppercase tracking-[0.14em]",
+                          g === "overdue" ? "text-destructive" : g === "today" ? "text-primary" : "text-muted-foreground",
+                        )}
+                      >
+                        {LABELS[g]} <span className="font-mono-ui font-normal">· {groups[g].length}</span>
+                      </h2>
+                      <div className="space-y-2.5">
+                        {groups[g].map((it) => (
+                          <ItemRow
+                            key={it.id}
+                            it={it}
+                            now={now}
+                            tone={g}
+                            i={idx++}
+                            selected={selectedId === it.id}
+                            onSelect={handleSelectItem}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  ),
+              )}
+              {groups.done.length > 0 && (
+                <section>
+                  <button
+                    data-testid="button-toggle-done"
+                    onClick={() => setDoneOpen(!doneOpen)}
+                    className="w-full flex items-center justify-between px-4 h-11 rounded-2xl bg-muted/70 text-muted-foreground text-sm font-semibold"
+                  >
+                    Done · {groups.done.length}
+                    <ChevronDown className={cn("h-4 w-4 transition-transform", doneOpen && "rotate-180")} />
+                  </button>
+                  {doneOpen && (
+                    <div className="space-y-2.5 mt-2.5">
+                      {groups.done.map((it, i) => (
+                        <ItemRow
+                          key={it.id}
+                          it={it}
+                          now={now}
+                          tone="done"
+                          i={i}
+                          selected={selectedId === it.id}
+                          onSelect={handleSelectItem}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+            </div>
+          )}
+        </aside>
+
+        <main className="hidden lg:block w-full bg-card/35">
+          {selectedId != null ? (
+            <ItemDetailContent id={selectedId} embedded onDeleted={() => setSelectedId(null)} />
+          ) : (
+            <div className="h-full min-h-[calc(100dvh-73px)] flex items-center justify-center p-10">
+              <div className="surface max-w-md w-full p-8 text-center flex flex-col items-center gap-3">
+                <div className="h-14 w-14 rounded-2xl tonal grid place-items-center text-primary">
+                  <ClipboardPaste className="h-7 w-7" />
+                </div>
+                <h2 className="font-display text-2xl">Ready for your first invite</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Paste an interview or assessment invite from Gmail, LinkedIn, Indeed, Internshala, or WhatsApp. Extracted details, meeting links, excerpts, and prep notes appear right here.
+                </p>
+                <Link
+                  href="/paste"
+                  className="mt-2 h-11 px-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center gap-2 transition active:scale-95"
+                >
+                  <ClipboardPaste className="h-4 w-4" /> Paste invite
+                </Link>
+                <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <ShieldCheck className="h-4 w-4 text-accent shrink-0" />
+                  Real data only — nothing is invented or guessed.
+                </p>
+              </div>
+            </div>
+          )}
+        </main>
       </div>
-    </Shell>
+
+      <div className="lg:hidden fixed bottom-5 right-5 z-30">
+        <Link
+          href="/paste"
+          data-testid="button-paste-invite"
+          className="pop inline-flex items-center gap-2 h-14 px-6 rounded-2xl bg-primary text-primary-foreground font-semibold shadow-xl transition active:scale-95 hover:-translate-y-0.5"
+        >
+          <ClipboardPaste className="h-5 w-5" /> Paste invite
+        </Link>
+      </div>
+    </div>
   );
 }

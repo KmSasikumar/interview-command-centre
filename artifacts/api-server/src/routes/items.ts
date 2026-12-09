@@ -320,6 +320,8 @@ router.patch("/items/:id", async (req, res) => {
       !nextEventTime;
 
     const nextMissingFlags = computeMissingFlags({
+      company: nextCompany,
+      role: nextRole,
       eventTime: nextEventTime,
       deadline: nextDeadline,
       selectedLink: nextSelectedLink,
