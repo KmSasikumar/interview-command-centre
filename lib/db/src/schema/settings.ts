@@ -10,7 +10,7 @@ import { z } from "zod/v4";
 
 export const appSettingsTable = pgTable("app_settings", {
   id: serial("id").primaryKey(),
-  userId: text("user_id").notNull().unique(),
+  userId: text("user_id").unique(),
   remindersEnabled: boolean("reminders_enabled").notNull().default(true),
   reminderHoursBefore: integer("reminder_hours_before").notNull().default(24),
   notificationCaptureEnabled: boolean("notification_capture_enabled")
