@@ -59,6 +59,7 @@ export const interviewItemsTable = pgTable("interview_items", {
   rawInvite: text("raw_invite").notNull(),
   prepNote: text("prep_note").notNull().default(""),
   reminderStrip: text("reminder_strip"),
+  reminderDismissedAt: timestamp("reminder_dismissed_at", { withTimezone: true }),
   importReason: text("import_reason")
     .notNull()
     .default("Imported from manual paste"),

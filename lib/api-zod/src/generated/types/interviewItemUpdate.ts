@@ -23,4 +23,5 @@ export interface InterviewItemUpdate {
   /** @nullable */
   selectedLink?: string | null;
   prepNote?: string;
+  dismissReminder?: boolean;
 }

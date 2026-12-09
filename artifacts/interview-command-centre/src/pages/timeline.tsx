@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Settings, ClipboardPaste, CalendarX2, ChevronDown, BellRing, Clock, Hourglass, Inbox, ShieldCheck } from "lucide-react";
-import { useListItems, useGetTimelineSummary, type InterviewItem } from "@workspace/api-client-react";
+import { Settings, ClipboardPaste, CalendarX2, ChevronDown, Bell, BellRing, Clock, Hourglass, Inbox, ShieldCheck, X } from "lucide-react";
+import { useListItems, useUpdateItem, type InterviewItem } from "@workspace/api-client-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { CHANNELS, TYPES, STATUSES, isDone, itemDisplayMeta, fmtDate, countdown, useNow, Chip, FlagBadge, Empty, SkeletonCards, ErrorCard } from "@/lib/ui";
+import { CHANNELS, TYPES, STATUSES, isDone, itemDisplayMeta, fmtDate, countdown, useNow, Chip, FlagBadge, Empty, SkeletonCards, ErrorCard, useInvalidateItems } from "@/lib/ui";
 import { ItemDetailContent } from "@/components/item-detail-panel";
 
 type Group = "overdue" | "today" | "future" | "undated";
@@ -108,11 +110,16 @@ export default function Timeline() {
   const [type, setType] = useState<string>();
   const [doneOpen, setDoneOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [notifOpen, setNotifOpen] = useState(false);
   const detailRef = useRef<HTMLElement | null>(null);
+  const toastedRemindersRef = useRef<Set<number>>(new Set());
   const now = useNow();
+  const { toast } = useToast();
+  const invalidate = useInvalidateItems();
+  const updateItem = useUpdateItem();
+
   const params = { channel, status, type };
   const { data: items, isLoading, isError, refetch } = useListItems(params);
-  const { data: summary } = useGetTimelineSummary();
 
   const groups = useMemo(() => {
     const g: Record<Group | "done", InterviewItem[]> = { overdue: [], today: [], future: [], undated: [], done: [] };
@@ -121,6 +128,54 @@ export default function Timeline() {
     (["overdue", "today", "future"] as const).forEach((k) => g[k].sort((a, b) => t(a) - t(b)));
     return g;
   }, [items, now]);
+
+  const liveCounts = useMemo(() => {
+    const list = items ?? [];
+    let needsDate = 0;
+    for (const it of list) {
+      if (!isDone(it.status) && ((it.missingFlags?.length ?? 0) > 0 || (!it.eventTime && !it.deadline))) {
+        needsDate++;
+      }
+    }
+    return {
+      overdueCount: groups.overdue.length,
+      todayCount: groups.today.length,
+      upcomingCount: groups.future.length,
+      needsReviewCount: needsDate,
+    };
+  }, [items, groups]);
+
+  const activeReminders = useMemo(
+    () => (items ?? []).filter((it) => !isDone(it.status) && Boolean(it.reminderStrip) && !it.reminderDismissed),
+    [items],
+  );
+
+  // Surface new upcoming reminders as a 4-second bottom toast once per session
+  useEffect(() => {
+    if (activeReminders.length === 0) return;
+    const firstUnshown = activeReminders.find((it) => !toastedRemindersRef.current.has(it.id));
+    if (firstUnshown) {
+      toastedRemindersRef.current.add(firstUnshown.id);
+      const meta = itemDisplayMeta(firstUnshown);
+      toast({
+        title: `${meta.title}`,
+        description: firstUnshown.reminderStrip ?? "Upcoming interview reminder",
+      });
+    }
+  }, [activeReminders, toast]);
+
+  const dismissReminder = (id: number) => {
+    updateItem.mutate(
+      { id, data: { dismissReminder: true } },
+      {
+        onSuccess: () => {
+          invalidate(id);
+          toast({ title: "Reminder dismissed", description: "The timeline entry was kept." });
+        },
+        onError: () => toast({ title: "Could not dismiss reminder", variant: "destructive" }),
+      },
+    );
+  };
 
   const orderedItems = useMemo(
     () => [...groups.overdue, ...groups.today, ...groups.future, ...groups.undated, ...groups.done],
@@ -159,7 +214,7 @@ export default function Timeline() {
             <h1 className="font-display text-[22px] leading-tight">Interview Command Centre</h1>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
             <Link
               href="/needs-date"
               data-testid="link-needs-date"
@@ -167,14 +222,12 @@ export default function Timeline() {
             >
               <CalendarX2 className="h-4 w-4" /> Needs a date
               <span className="min-w-6 h-6 px-1.5 rounded-full bg-card grid place-items-center text-xs font-mono-ui" data-testid="text-needs-count">
-                {summary ? summary.needsReviewCount : "0"}
+                {liveCounts.needsReviewCount}
               </span>
             </Link>
-            {summary && (
-              <span className="hidden sm:inline text-xs text-muted-foreground">
-                {summary.overdueCount} overdue · {summary.todayCount} today · {summary.upcomingCount} ahead
-              </span>
-            )}
+            <span className="hidden sm:inline text-xs text-muted-foreground" data-testid="text-summary-counts">
+              {liveCounts.overdueCount} overdue · {liveCounts.todayCount} today · {liveCounts.upcomingCount} ahead
+            </span>
             <Link
               href="/paste"
               data-testid="button-paste-invite-desktop"
@@ -182,16 +235,87 @@ export default function Timeline() {
             >
               <ClipboardPaste className="h-4 w-4" /> Paste invite
             </Link>
+
+            <Popover open={notifOpen} onOpenChange={setNotifOpen}>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  data-testid="button-notifications"
+                  aria-label="Notifications"
+                  className="relative h-10 w-10 grid place-items-center rounded-full hover:bg-secondary transition-colors"
+                >
+                  <Bell className="h-5 w-5" />
+                  {activeReminders.length > 0 && (
+                    <span
+                      data-testid="badge-notifications-count"
+                      className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-bold grid place-items-center"
+                    >
+                      {activeReminders.length}
+                    </span>
+                  )}
+                </button>
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-80 sm:w-96 p-0 rounded-2xl overflow-hidden shadow-xl">
+                <div className="px-4 py-3 border-b border-border/70 flex items-center justify-between bg-secondary/30">
+                  <span className="text-sm font-semibold">Upcoming reminders</span>
+                  <span className="font-mono-ui text-xs text-muted-foreground">{activeReminders.length}</span>
+                </div>
+                {activeReminders.length === 0 ? (
+                  <div className="p-6 text-center" data-testid="empty-notifications">
+                    <p className="text-sm font-medium text-foreground">No upcoming reminders</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Scheduled interviews and deadlines within your reminder window appear here.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="divide-y divide-border/60 max-h-80 overflow-y-auto">
+                    {activeReminders.map((it) => {
+                      const meta = itemDisplayMeta(it);
+                      const cd = countdown(it.eventTime ?? it.deadline, now);
+                      return (
+                        <div key={it.id} className="p-3.5 flex items-start gap-2.5 hover:bg-secondary/30 transition" data-testid={`notification-item-${it.id}`}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleSelectItem(it.id);
+                              setNotifOpen(false);
+                            }}
+                            className="flex-1 text-left min-w-0"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="text-sm font-semibold truncate">{meta.title}</p>
+                              {cd && <span className="font-mono-ui text-[11px] text-primary shrink-0">{cd}</span>}
+                            </div>
+                            <p className="text-xs text-muted-foreground truncate">{meta.subtitle}</p>
+                            <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[hsl(168_60%_24%)]">
+                              <BellRing className="h-3 w-3" /> {it.reminderStrip}
+                            </p>
+                          </button>
+                          <button
+                            type="button"
+                            data-testid={`button-dismiss-reminder-${it.id}`}
+                            title="Dismiss reminder"
+                            onClick={() => dismissReminder(it.id)}
+                            className="h-7 w-7 shrink-0 grid place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground transition"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </PopoverContent>
+            </Popover>
+
             <Link href="/settings" data-testid="link-settings" className="h-10 w-10 grid place-items-center rounded-full hover:bg-secondary transition-colors">
               <Settings className="h-5 w-5" />
             </Link>
           </div>
         </div>
-        {summary && (
-          <div className="sm:hidden px-4 pb-2 text-xs text-muted-foreground">
-            {summary.overdueCount} overdue · {summary.todayCount} today · {summary.upcomingCount} ahead
-          </div>
-        )}
+        <div className="sm:hidden px-4 pb-2 text-xs text-muted-foreground">
+          {liveCounts.overdueCount} overdue · {liveCounts.todayCount} today · {liveCounts.upcomingCount} ahead
+        </div>
       </header>
 
       <div className="flex-1 w-full lg:grid lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr]">

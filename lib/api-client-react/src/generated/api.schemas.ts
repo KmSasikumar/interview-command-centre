@@ -116,6 +116,7 @@ export interface InterviewItem {
   prepNote: string;
   /** @nullable */
   reminderStrip: string | null;
+  reminderDismissed: boolean;
   importReason: string;
   createdAt: string;
   updatedAt: string;
@@ -145,6 +146,7 @@ export interface InterviewItemUpdate {
   /** @nullable */
   selectedLink?: string | null;
   prepNote?: string;
+  dismissReminder?: boolean;
 }
 
 export interface TimelineSummary {

@@ -566,6 +566,8 @@ components:
           type: string
         reminderStrip:
           type: ["string", "null"]
+        reminderDismissed:
+          type: boolean
         importReason:
           type: string
         createdAt:
@@ -589,6 +591,7 @@ components:
         - rawInvite
         - prepNote
         - reminderStrip
+        - reminderDismissed
         - importReason
         - createdAt
         - updatedAt
@@ -625,6 +628,8 @@ components:
           type: ["string", "null"]
         prepNote:
           type: string
+        dismissReminder:
+          type: boolean
 
     TimelineSummary:
       type: object

@@ -26,13 +26,16 @@ import { ensureUserSettings } from "../lib/seed";
 const router: IRouter = Router();
 
 function serializeItem(row: InterviewItemRow, settings: AppSettingsRow) {
-  const reminderStrip = computeReminderStrip(
-    row.eventTime,
-    row.deadline,
-    row.status,
-    settings.remindersEnabled,
-    settings.reminderHoursBefore,
-  );
+  const reminderDismissed = Boolean(row.reminderDismissedAt);
+  const reminderStrip = reminderDismissed
+    ? null
+    : computeReminderStrip(
+        row.eventTime,
+        row.deadline,
+        row.status,
+        settings.remindersEnabled,
+        settings.reminderHoursBefore,
+      );
   return {
     id: row.id,
     company: row.company,
@@ -50,6 +53,7 @@ function serializeItem(row: InterviewItemRow, settings: AppSettingsRow) {
     rawInvite: row.rawInvite,
     prepNote: row.prepNote ?? "",
     reminderStrip,
+    reminderDismissed,
     importReason: row.importReason,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
@@ -394,13 +398,24 @@ router.patch("/items/:id", async (req, res) => {
             nextMissingFlags,
           );
 
-    const nextReminderStrip = computeReminderStrip(
-      nextEventTime,
-      nextDeadline,
-      nextStatus,
-      settings.remindersEnabled,
-      settings.reminderHoursBefore,
-    );
+    const nextReminderDismissedAt =
+      patch.dismissReminder === true
+        ? new Date()
+        : patch.dismissReminder === false ||
+            patch.eventTime !== undefined ||
+            patch.deadline !== undefined
+          ? null
+          : existing.reminderDismissedAt;
+
+    const nextReminderStrip = nextReminderDismissedAt
+      ? null
+      : computeReminderStrip(
+          nextEventTime,
+          nextDeadline,
+          nextStatus,
+          settings.remindersEnabled,
+          settings.reminderHoursBefore,
+        );
 
     const [updated] = await db
       .update(interviewItemsTable)
@@ -417,6 +432,7 @@ router.patch("/items/:id", async (req, res) => {
         fieldSources: nextSources,
         prepNote: nextPrepNote,
         reminderStrip: nextReminderStrip,
+        reminderDismissedAt: nextReminderDismissedAt,
         updatedAt: new Date(),
       })
       .where(

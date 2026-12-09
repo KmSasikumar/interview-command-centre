@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Loader2, RotateCcw, Link2, Quote, FileText, NotebookPen, CheckCircle2, Info, ExternalLink } from "lucide-react";
+import { Link } from "wouter";
+import { Check, Loader2, RotateCcw, Link2, Quote, FileText, NotebookPen, CheckCircle2, Info, ExternalLink, ClipboardPaste } from "lucide-react";
 import { useGetItem, getGetItemQueryKey, useUpdateItem, useDeleteItem, type InterviewItemUpdate } from "@workspace/api-client-react";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
@@ -151,6 +152,13 @@ export function ItemDetailContent({ id, onDeleted, embedded = false }: { id: num
               <ExternalLink className="h-4 w-4 text-primary" /> Open link
             </a>
           )}
+          <Link
+            href="/paste"
+            data-testid="button-paste-invite-detail"
+            className="h-10 px-4 rounded-full bg-card border border-border text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-secondary transition"
+          >
+            <ClipboardPaste className="h-4 w-4 text-primary" /> Paste invite
+          </Link>
         </div>
       </div>
 

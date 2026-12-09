@@ -34,6 +34,7 @@ export interface InterviewItem {
   prepNote: string;
   /** @nullable */
   reminderStrip: string | null;
+  reminderDismissed: boolean;
   importReason: string;
   createdAt: string;
   updatedAt: string;

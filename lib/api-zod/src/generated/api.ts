@@ -157,6 +157,7 @@ export const ListItemsResponseItem = zod.object({
   "rawInvite": zod.string(),
   "prepNote": zod.string(),
   "reminderStrip": zod.string().nullable(),
+  "reminderDismissed": zod.boolean(),
   "importReason": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
@@ -202,6 +203,7 @@ export const ListNeedsReviewItemsResponseItem = zod.object({
   "rawInvite": zod.string(),
   "prepNote": zod.string(),
   "reminderStrip": zod.string().nullable(),
+  "reminderDismissed": zod.boolean(),
   "importReason": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
@@ -269,6 +271,7 @@ export const CreateItemFromPasteResponse = zod.object({
   "rawInvite": zod.string(),
   "prepNote": zod.string(),
   "reminderStrip": zod.string().nullable(),
+  "reminderDismissed": zod.boolean(),
   "importReason": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
@@ -317,6 +320,7 @@ export const GetItemResponse = zod.object({
   "rawInvite": zod.string(),
   "prepNote": zod.string(),
   "reminderStrip": zod.string().nullable(),
+  "reminderDismissed": zod.boolean(),
   "importReason": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
@@ -339,7 +343,8 @@ export const UpdateItemBody = zod.object({
   "eventTime": zod.string().nullish(),
   "deadline": zod.string().nullish(),
   "selectedLink": zod.string().nullish(),
-  "prepNote": zod.string().optional()
+  "prepNote": zod.string().optional(),
+  "dismissReminder": zod.boolean().optional()
 })
 
 export const UpdateItemResponse = zod.object({
@@ -377,6 +382,7 @@ export const UpdateItemResponse = zod.object({
   "rawInvite": zod.string(),
   "prepNote": zod.string(),
   "reminderStrip": zod.string().nullable(),
+  "reminderDismissed": zod.boolean(),
   "importReason": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
@@ -509,6 +515,7 @@ export const ExportDataResponse = zod.object({
   "rawInvite": zod.string(),
   "prepNote": zod.string(),
   "reminderStrip": zod.string().nullable(),
+  "reminderDismissed": zod.boolean(),
   "importReason": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
