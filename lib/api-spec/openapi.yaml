@@ -1,0 +1,549 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Interview Command Centre API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: items
+    description: Interview and assessment timeline items
+  - name: settings
+    description: App settings, onboarding, export, and data deletion
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /items:
+    get:
+      operationId: listItems
+      tags: [items]
+      summary: List all interview and assessment items
+      parameters:
+        - name: channel
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of interview items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InterviewItem"
+
+  /items/needs-review:
+    get:
+      operationId: listNeedsReviewItems
+      tags: [items]
+      summary: List items with missing facts or unresolved dates
+      responses:
+        "200":
+          description: Review queue items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InterviewItem"
+
+  /items/summary:
+    get:
+      operationId: getTimelineSummary
+      tags: [items]
+      summary: Get counts and status breakdown for the timeline
+      responses:
+        "200":
+          description: Timeline summary counts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TimelineSummary"
+
+  /items/paste:
+    post:
+      operationId: createItemFromPaste
+      tags: [items]
+      summary: Parse a raw pasted invite and save it as a timeline item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PasteInviteInput"
+      responses:
+        "201":
+          description: Created item with parsed fields and missing-fact flags
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InterviewItem"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /items/{id}:
+    get:
+      operationId: getItem
+      tags: [items]
+      summary: Get a single interview item with full excerpts, link candidates, and prep notes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Interview item detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InterviewItem"
+        "404":
+          description: Item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateItem
+      tags: [items]
+      summary: Update item fields, select a link candidate, resolve a date, or save prep notes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InterviewItemUpdate"
+      responses:
+        "200":
+          description: Updated item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InterviewItem"
+        "404":
+          description: Item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteItem
+      tags: [items]
+      summary: Delete an interview item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Item deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResult"
+        "404":
+          description: Item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get app settings, onboarding state, and device health observations
+      responses:
+        "200":
+          description: Current app settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppSettings"
+    patch:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update app settings or onboarding state
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppSettingsUpdate"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppSettings"
+
+  /export:
+    get:
+      operationId: exportData
+      tags: [settings]
+      summary: Export all items and settings as JSON
+      responses:
+        "200":
+          description: Full data export
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DataExport"
+
+  /data:
+    delete:
+      operationId: deleteAllData
+      tags: [settings]
+      summary: Delete all stored interview items and reset settings
+      responses:
+        "200":
+          description: All data deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResult"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    DeleteResult:
+      type: object
+      properties:
+        deleted:
+          type: boolean
+      required:
+        - deleted
+
+    LinkCandidate:
+      type: object
+      properties:
+        url:
+          type: string
+        label:
+          type: string
+        excerpt:
+          type: string
+        order:
+          type: integer
+      required:
+        - url
+        - label
+        - excerpt
+        - order
+
+    CandidateExcerpt:
+      type: object
+      properties:
+        field:
+          type: string
+        text:
+          type: string
+        order:
+          type: integer
+      required:
+        - field
+        - text
+        - order
+
+    FieldSources:
+      type: object
+      properties:
+        company:
+          type: ["string", "null"]
+        role:
+          type: ["string", "null"]
+        eventTime:
+          type: ["string", "null"]
+        deadline:
+          type: ["string", "null"]
+        selectedLink:
+          type: ["string", "null"]
+        channel:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+        status:
+          type: ["string", "null"]
+
+    InterviewItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        company:
+          type: ["string", "null"]
+        role:
+          type: ["string", "null"]
+        channel:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+        status:
+          type: string
+        eventTime:
+          type: ["string", "null"]
+        deadline:
+          type: ["string", "null"]
+        selectedLink:
+          type: ["string", "null"]
+        missingFlags:
+          type: array
+          items:
+            type: string
+        fieldSources:
+          $ref: "#/components/schemas/FieldSources"
+        linkCandidates:
+          type: array
+          items:
+            $ref: "#/components/schemas/LinkCandidate"
+        excerpts:
+          type: array
+          items:
+            $ref: "#/components/schemas/CandidateExcerpt"
+        rawInvite:
+          type: string
+        prepNote:
+          type: string
+        reminderStrip:
+          type: ["string", "null"]
+        importReason:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - company
+        - role
+        - channel
+        - type
+        - status
+        - eventTime
+        - deadline
+        - selectedLink
+        - missingFlags
+        - fieldSources
+        - linkCandidates
+        - excerpts
+        - rawInvite
+        - prepNote
+        - reminderStrip
+        - importReason
+        - createdAt
+        - updatedAt
+
+    PasteInviteInput:
+      type: object
+      properties:
+        rawInvite:
+          type: string
+          minLength: 1
+        channel:
+          type: ["string", "null"]
+      required:
+        - rawInvite
+
+    InterviewItemUpdate:
+      type: object
+      properties:
+        company:
+          type: ["string", "null"]
+        role:
+          type: ["string", "null"]
+        channel:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+        status:
+          type: string
+        eventTime:
+          type: ["string", "null"]
+        deadline:
+          type: ["string", "null"]
+        selectedLink:
+          type: ["string", "null"]
+        prepNote:
+          type: string
+
+    TimelineSummary:
+      type: object
+      properties:
+        overdueCount:
+          type: integer
+        todayCount:
+          type: integer
+        upcomingCount:
+          type: integer
+        undatedCount:
+          type: integer
+        doneCount:
+          type: integer
+        needsReviewCount:
+          type: integer
+      required:
+        - overdueCount
+        - todayCount
+        - upcomingCount
+        - undatedCount
+        - doneCount
+        - needsReviewCount
+
+    AppSettings:
+      type: object
+      properties:
+        id:
+          type: integer
+        notificationCaptureEnabled:
+          type: boolean
+        batterySaverEnabled:
+          type: boolean
+        uploadOnMobileData:
+          type: boolean
+        quietHoursEnabled:
+          type: boolean
+        quietHoursStart:
+          type: string
+        quietHoursEnd:
+          type: string
+        batteryStatus:
+          type: ["string", "null"]
+        notificationAccessStatus:
+          type: ["string", "null"]
+        batteryOptimizationState:
+          type: ["string", "null"]
+        listenerConnectionState:
+          type: ["string", "null"]
+        aiIngestStatus:
+          type: string
+        onboardingCompleted:
+          type: boolean
+        onboardingMode:
+          type: ["string", "null"]
+        onboardingStep:
+          type: integer
+        observedFailure:
+          type: boolean
+      required:
+        - id
+        - notificationCaptureEnabled
+        - batterySaverEnabled
+        - uploadOnMobileData
+        - quietHoursEnabled
+        - quietHoursStart
+        - quietHoursEnd
+        - batteryStatus
+        - notificationAccessStatus
+        - batteryOptimizationState
+        - listenerConnectionState
+        - aiIngestStatus
+        - onboardingCompleted
+        - onboardingMode
+        - onboardingStep
+        - observedFailure
+
+    AppSettingsUpdate:
+      type: object
+      properties:
+        notificationCaptureEnabled:
+          type: boolean
+        batterySaverEnabled:
+          type: boolean
+        uploadOnMobileData:
+          type: boolean
+        quietHoursEnabled:
+          type: boolean
+        quietHoursStart:
+          type: string
+        quietHoursEnd:
+          type: string
+        batteryStatus:
+          type: ["string", "null"]
+        notificationAccessStatus:
+          type: ["string", "null"]
+        batteryOptimizationState:
+          type: ["string", "null"]
+        listenerConnectionState:
+          type: ["string", "null"]
+        onboardingCompleted:
+          type: boolean
+        onboardingMode:
+          type: ["string", "null"]
+        onboardingStep:
+          type: integer
+        observedFailure:
+          type: boolean
+
+    DataExport:
+      type: object
+      properties:
+        exportedAt:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InterviewItem"
+        settings:
+          $ref: "#/components/schemas/AppSettings"
+      required:
+        - exportedAt
+        - items
+        - settings

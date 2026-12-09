@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Interview Command Centre"
+description = "A calm, honest job-search timeline app that tracks a job seeker's interviews and assessments from pasted invites. Never invents data: every value comes from a pasted invite or the user, and missing facts stay visibly flagged for review."
+version = "1.0.0"
+id = "artifacts/interview-command-centre"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19740
+
+[services.development]
+run = "pnpm --filter @workspace/interview-command-centre run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/interview-command-centre", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/interview-command-centre/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19740"
+BASE_PATH = "/"
