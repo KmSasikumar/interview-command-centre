@@ -1,6 +1,11 @@
 import { Router, type IRouter } from "express";
 import { eq, desc, and, ilike } from "drizzle-orm";
-import { db, interviewItemsTable, type InterviewItemRow } from "@workspace/db";
+import {
+  db,
+  interviewItemsTable,
+  type InterviewItemRow,
+  type AppSettingsRow,
+} from "@workspace/db";
 import {
   ListItemsQueryParams,
   CreateItemFromPasteBody,
@@ -16,11 +21,18 @@ import {
   deriveStatus,
   isDoneStatus,
 } from "../lib/inviteParser";
-import { seedInitialDataIfEmpty } from "../lib/seed";
+import { ensureUserSettings } from "../lib/seed";
 
 const router: IRouter = Router();
 
-function serializeItem(row: InterviewItemRow) {
+function serializeItem(row: InterviewItemRow, settings: AppSettingsRow) {
+  const reminderStrip = computeReminderStrip(
+    row.eventTime,
+    row.deadline,
+    row.status,
+    settings.remindersEnabled,
+    settings.reminderHoursBefore,
+  );
   return {
     id: row.id,
     company: row.company,
@@ -37,7 +49,7 @@ function serializeItem(row: InterviewItemRow) {
     excerpts: row.excerpts ?? [],
     rawInvite: row.rawInvite,
     prepNote: row.prepNote ?? "",
-    reminderStrip: row.reminderStrip,
+    reminderStrip,
     importReason: row.importReason,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
@@ -53,32 +65,30 @@ function isSameLocalDay(a: Date, b: Date): boolean {
 }
 
 router.get("/items", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
-    await seedInitialDataIfEmpty();
+    const settings = await ensureUserSettings(req.user.id);
     const parsedQuery = ListItemsQueryParams.safeParse(req.query);
     if (!parsedQuery.success) {
       res.status(400).json({ error: "Invalid query parameters" });
       return;
     }
     const { channel, status, type } = parsedQuery.data;
-    const conditions = [];
+    const conditions = [eq(interviewItemsTable.userId, req.user.id)];
     if (channel) conditions.push(ilike(interviewItemsTable.channel, channel));
     if (status) conditions.push(ilike(interviewItemsTable.status, status));
     if (type) conditions.push(ilike(interviewItemsTable.type, type));
 
-    const rows =
-      conditions.length > 0
-        ? await db
-            .select()
-            .from(interviewItemsTable)
-            .where(and(...conditions))
-            .orderBy(desc(interviewItemsTable.createdAt))
-        : await db
-            .select()
-            .from(interviewItemsTable)
-            .orderBy(desc(interviewItemsTable.createdAt));
+    const rows = await db
+      .select()
+      .from(interviewItemsTable)
+      .where(and(...conditions))
+      .orderBy(desc(interviewItemsTable.createdAt));
 
-    res.json(rows.map(serializeItem));
+    res.json(rows.map((row) => serializeItem(row, settings)));
   } catch (err) {
     req.log.error({ err }, "Failed to list items");
     res.status(500).json({ error: "Failed to load timeline items" });
@@ -86,11 +96,16 @@ router.get("/items", async (req, res) => {
 });
 
 router.get("/items/needs-review", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
-    await seedInitialDataIfEmpty();
+    const settings = await ensureUserSettings(req.user.id);
     const rows = await db
       .select()
       .from(interviewItemsTable)
+      .where(eq(interviewItemsTable.userId, req.user.id))
       .orderBy(desc(interviewItemsTable.createdAt));
 
     const reviewItems = rows.filter(
@@ -100,7 +115,7 @@ router.get("/items/needs-review", async (req, res) => {
           (!row.eventTime && !row.deadline)),
     );
 
-    res.json(reviewItems.map(serializeItem));
+    res.json(reviewItems.map((row) => serializeItem(row, settings)));
   } catch (err) {
     req.log.error({ err }, "Failed to list needs-review items");
     res.status(500).json({ error: "Failed to load review queue" });
@@ -108,9 +123,15 @@ router.get("/items/needs-review", async (req, res) => {
 });
 
 router.get("/items/summary", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
-    await seedInitialDataIfEmpty();
-    const rows = await db.select().from(interviewItemsTable);
+    const rows = await db
+      .select()
+      .from(interviewItemsTable)
+      .where(eq(interviewItemsTable.userId, req.user.id));
     const now = new Date();
 
     let overdueCount = 0;
@@ -163,6 +184,10 @@ router.get("/items/summary", async (req, res) => {
 });
 
 router.post("/items/paste", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
     const parsed = CreateItemFromPasteBody.safeParse(req.body);
     if (!parsed.success) {
@@ -170,11 +195,20 @@ router.post("/items/paste", async (req, res) => {
       return;
     }
 
+    const settings = await ensureUserSettings(req.user.id);
     const result = parseRawInvite(parsed.data.rawInvite, parsed.data.channel);
+    const reminderStrip = computeReminderStrip(
+      result.eventTime,
+      result.deadline,
+      result.status,
+      settings.remindersEnabled,
+      settings.reminderHoursBefore,
+    );
 
     const [created] = await db
       .insert(interviewItemsTable)
       .values({
+        userId: req.user.id,
         company: result.company,
         role: result.role,
         channel: result.channel,
@@ -189,12 +223,12 @@ router.post("/items/paste", async (req, res) => {
         excerpts: result.excerpts,
         rawInvite: parsed.data.rawInvite,
         prepNote: "",
-        reminderStrip: result.reminderStrip,
+        reminderStrip,
         importReason: result.importReason,
       })
       .returning();
 
-    res.status(201).json(serializeItem(created));
+    res.status(201).json(serializeItem(created, settings));
   } catch (err) {
     req.log.error({ err }, "Failed to create item from paste");
     res.status(500).json({ error: "Failed to parse and save invite" });
@@ -202,6 +236,10 @@ router.post("/items/paste", async (req, res) => {
 });
 
 router.get("/items/:id", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
     const parsedParams = GetItemParams.safeParse({ id: Number(req.params.id) });
     if (!parsedParams.success) {
@@ -209,10 +247,16 @@ router.get("/items/:id", async (req, res) => {
       return;
     }
 
+    const settings = await ensureUserSettings(req.user.id);
     const [item] = await db
       .select()
       .from(interviewItemsTable)
-      .where(eq(interviewItemsTable.id, parsedParams.data.id))
+      .where(
+        and(
+          eq(interviewItemsTable.id, parsedParams.data.id),
+          eq(interviewItemsTable.userId, req.user.id),
+        ),
+      )
       .limit(1);
 
     if (!item) {
@@ -220,7 +264,7 @@ router.get("/items/:id", async (req, res) => {
       return;
     }
 
-    res.json(serializeItem(item));
+    res.json(serializeItem(item, settings));
   } catch (err) {
     req.log.error({ err }, "Failed to get item");
     res.status(500).json({ error: "Failed to load item" });
@@ -228,6 +272,10 @@ router.get("/items/:id", async (req, res) => {
 });
 
 router.patch("/items/:id", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
     const parsedParams = UpdateItemParams.safeParse({
       id: Number(req.params.id),
@@ -242,10 +290,16 @@ router.patch("/items/:id", async (req, res) => {
       return;
     }
 
+    const settings = await ensureUserSettings(req.user.id);
     const [existing] = await db
       .select()
       .from(interviewItemsTable)
-      .where(eq(interviewItemsTable.id, parsedParams.data.id))
+      .where(
+        and(
+          eq(interviewItemsTable.id, parsedParams.data.id),
+          eq(interviewItemsTable.userId, req.user.id),
+        ),
+      )
       .limit(1);
 
     if (!existing) {
@@ -344,6 +398,8 @@ router.patch("/items/:id", async (req, res) => {
       nextEventTime,
       nextDeadline,
       nextStatus,
+      settings.remindersEnabled,
+      settings.reminderHoursBefore,
     );
 
     const [updated] = await db
@@ -363,10 +419,15 @@ router.patch("/items/:id", async (req, res) => {
         reminderStrip: nextReminderStrip,
         updatedAt: new Date(),
       })
-      .where(eq(interviewItemsTable.id, existing.id))
+      .where(
+        and(
+          eq(interviewItemsTable.id, existing.id),
+          eq(interviewItemsTable.userId, req.user.id),
+        ),
+      )
       .returning();
 
-    res.json(serializeItem(updated));
+    res.json(serializeItem(updated, settings));
   } catch (err) {
     req.log.error({ err }, "Failed to update item");
     res.status(500).json({ error: "Failed to update item" });
@@ -374,6 +435,10 @@ router.patch("/items/:id", async (req, res) => {
 });
 
 router.delete("/items/:id", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
     const parsedParams = DeleteItemParams.safeParse({
       id: Number(req.params.id),
@@ -385,7 +450,12 @@ router.delete("/items/:id", async (req, res) => {
 
     const [deleted] = await db
       .delete(interviewItemsTable)
-      .where(eq(interviewItemsTable.id, parsedParams.data.id))
+      .where(
+        and(
+          eq(interviewItemsTable.id, parsedParams.data.id),
+          eq(interviewItemsTable.userId, req.user.id),
+        ),
+      )
       .returning();
 
     if (!deleted) {

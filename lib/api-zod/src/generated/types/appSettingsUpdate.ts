@@ -7,6 +7,12 @@
  */
 
 export interface AppSettingsUpdate {
+  remindersEnabled?: boolean;
+  /**
+     * @minimum 1
+     * @maximum 168
+     */
+  reminderHoursBefore?: number;
   notificationCaptureEnabled?: boolean;
   batterySaverEnabled?: boolean;
   uploadOnMobileData?: boolean;

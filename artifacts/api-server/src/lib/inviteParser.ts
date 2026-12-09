@@ -79,19 +79,23 @@ export function computeReminderStrip(
   eventTime: Date | null,
   deadline: Date | null,
   status: string,
+  remindersEnabled = true,
+  reminderHoursBefore = 24,
 ): string | null {
-  if (isDoneStatus(status)) return null;
+  if (!remindersEnabled || isDoneStatus(status)) return null;
   const now = Date.now();
+  const windowLabel =
+    reminderHoursBefore === 1 ? "1 hour" : `${reminderHoursBefore} hours`;
   if (deadline) {
     const diffHours = (deadline.getTime() - now) / (1000 * 60 * 60);
-    if (diffHours > 0 && diffHours <= 24) {
-      return "Reminder · Deadline in 24 hours";
+    if (diffHours > 0 && diffHours <= reminderHoursBefore) {
+      return `Reminder · Deadline within ${windowLabel}`;
     }
   }
   if (eventTime) {
     const diffHours = (eventTime.getTime() - now) / (1000 * 60 * 60);
-    if (diffHours > 0 && diffHours <= 24) {
-      return "Reminder · Starting within 24 hours";
+    if (diffHours > 0 && diffHours <= reminderHoursBefore) {
+      return `Reminder · Starting within ${windowLabel}`;
     }
   }
   return null;

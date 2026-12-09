@@ -6,13 +6,17 @@ import {
   interviewItemsTable,
 } from "@workspace/db";
 import { UpdateSettingsBody } from "@workspace/api-zod";
-import { ensureDefaultSettings } from "../lib/seed";
+import { ensureUserSettings } from "../lib/seed";
 
 const router: IRouter = Router();
 
 router.get("/settings", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
-    const settings = await ensureDefaultSettings();
+    const settings = await ensureUserSettings(req.user.id);
     res.json(settings);
   } catch (err) {
     req.log.error({ err }, "Failed to load settings");
@@ -21,6 +25,10 @@ router.get("/settings", async (req, res) => {
 });
 
 router.patch("/settings", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
     const parsed = UpdateSettingsBody.safeParse(req.body);
     if (!parsed.success) {
@@ -28,7 +36,7 @@ router.patch("/settings", async (req, res) => {
       return;
     }
 
-    const existing = await ensureDefaultSettings();
+    const existing = await ensureUserSettings(req.user.id);
     const [updated] = await db
       .update(appSettingsTable)
       .set(parsed.data)
@@ -43,11 +51,16 @@ router.patch("/settings", async (req, res) => {
 });
 
 router.get("/export", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
-    const settings = await ensureDefaultSettings();
+    const settings = await ensureUserSettings(req.user.id);
     const rows = await db
       .select()
       .from(interviewItemsTable)
+      .where(eq(interviewItemsTable.userId, req.user.id))
       .orderBy(desc(interviewItemsTable.createdAt));
 
     res.json({
@@ -68,22 +81,27 @@ router.get("/export", async (req, res) => {
 });
 
 router.delete("/data", async (req, res) => {
+  if (!req.isAuthenticated()) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
   try {
-    await db.delete(interviewItemsTable);
-    const existing = await ensureDefaultSettings();
+    await db
+      .delete(interviewItemsTable)
+      .where(eq(interviewItemsTable.userId, req.user.id));
+
+    const existing = await ensureUserSettings(req.user.id);
     await db
       .update(appSettingsTable)
       .set({
+        remindersEnabled: true,
+        reminderHoursBefore: 24,
         notificationCaptureEnabled: true,
         batterySaverEnabled: false,
         uploadOnMobileData: false,
-        quietHoursEnabled: true,
+        quietHoursEnabled: false,
         quietHoursStart: "23:00",
         quietHoursEnd: "07:00",
-        batteryStatus: null,
-        notificationAccessStatus: null,
-        batteryOptimizationState: null,
-        listenerConnectionState: null,
         onboardingCompleted: false,
         onboardingMode: null,
         onboardingStep: 1,

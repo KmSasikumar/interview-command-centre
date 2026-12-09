@@ -8,6 +8,8 @@
 
 export interface AppSettings {
   id: number;
+  remindersEnabled: boolean;
+  reminderHoursBefore: number;
   notificationCaptureEnabled: boolean;
   batterySaverEnabled: boolean;
   uploadOnMobileData: boolean;

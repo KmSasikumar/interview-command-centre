@@ -1,16 +1,53 @@
 import { useState, type ReactNode } from "react";
-import { Link, useLocation } from "wouter";
-import { BellRing, Battery, BatteryCharging, Signal, Moon, ShieldCheck, Gauge, Plug, HelpCircle, Compass, Download, Trash2, Sparkles, ChevronRight, Loader2, Wrench } from "lucide-react";
+import { useLocation } from "wouter";
+import {
+  BellRing,
+  Clock,
+  Moon,
+  HelpCircle,
+  Download,
+  Trash2,
+  ChevronRight,
+  Loader2,
+  LogOut,
+  User,
+} from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useGetSettings, getGetSettingsQueryKey, useUpdateSettings, useExportData, getExportDataQueryKey, useDeleteAllData, type AppSettingsUpdate } from "@workspace/api-client-react";
+import { useAuth } from "@workspace/replit-auth-web";
+import {
+  useGetSettings,
+  getGetSettingsQueryKey,
+  useUpdateSettings,
+  useExportData,
+  getExportDataQueryKey,
+  useDeleteAllData,
+  type AppSettingsUpdate,
+} from "@workspace/api-client-react";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { Shell, BackBar, SkeletonCards, ErrorCard, useInvalidateItems } from "@/lib/ui";
+
+const REMINDER_TIMING_OPTIONS = [
+  { value: 1, label: "1 hour before" },
+  { value: 6, label: "6 hours before" },
+  { value: 12, label: "12 hours before" },
+  { value: 24, label: "24 hours before" },
+  { value: 48, label: "48 hours before" },
+  { value: 72, label: "72 hours before" },
+];
 
 function Group({ title, children, delay }: { title: string; children: ReactNode; delay: number }) {
   return (
@@ -21,8 +58,27 @@ function Group({ title, children, delay }: { title: string; children: ReactNode;
   );
 }
 
-function Row({ icon, title, sub, trailing, tone = "primary", testId }: { icon: ReactNode; title: string; sub?: ReactNode; trailing?: ReactNode; tone?: "primary" | "red" | "teal" | "grey"; testId?: string }) {
-  const tones = { primary: "bg-secondary text-primary", red: "bg-[hsl(356_70%_95%)] text-destructive", teal: "bg-[hsl(168_45%_92%)] text-[hsl(168_60%_26%)]", grey: "bg-muted text-muted-foreground" };
+function Row({
+  icon,
+  title,
+  sub,
+  trailing,
+  tone = "primary",
+  testId,
+}: {
+  icon: ReactNode;
+  title: string;
+  sub?: ReactNode;
+  trailing?: ReactNode;
+  tone?: "primary" | "red" | "teal" | "grey";
+  testId?: string;
+}) {
+  const tones = {
+    primary: "bg-secondary text-primary",
+    red: "bg-[hsl(356_70%_95%)] text-destructive",
+    teal: "bg-[hsl(168_45%_92%)] text-[hsl(168_60%_26%)]",
+    grey: "bg-muted text-muted-foreground",
+  };
   return (
     <div className="flex items-center gap-3 px-4 py-3.5 min-h-[64px]" data-testid={testId}>
       <span className={cn("h-10 w-10 shrink-0 rounded-xl grid place-items-center", tones[tone])}>{icon}</span>
@@ -35,11 +91,8 @@ function Row({ icon, title, sub, trailing, tone = "primary", testId }: { icon: R
   );
 }
 
-function Observed({ v }: { v: string | null }) {
-  return v ? <span className="font-medium text-foreground/80">{v}</span> : <span className="italic text-muted-foreground/70">Not observed</span>;
-}
-
 export default function SettingsPage() {
+  const { user, logout } = useAuth();
   const { data: s, isLoading, isError, refetch } = useGetSettings();
   const update = useUpdateSettings();
   const qc = useQueryClient();
@@ -51,18 +104,31 @@ export default function SettingsPage() {
   const wipe = useDeleteAllData();
 
   const patch = (data: AppSettingsUpdate, msg?: string) =>
-    update.mutate({ data }, {
-      onSuccess: (next) => { qc.setQueryData(getGetSettingsQueryKey(), next); qc.invalidateQueries({ queryKey: getGetSettingsQueryKey() }); qc.invalidateQueries({ queryKey: getExportDataQueryKey() }); if (msg) toast({ title: msg }); },
-      onError: () => toast({ title: "Could not update setting", variant: "destructive" }),
-    });
+    update.mutate(
+      { data },
+      {
+        onSuccess: (next) => {
+          qc.setQueryData(getGetSettingsQueryKey(), next);
+          qc.invalidateQueries({ queryKey: getGetSettingsQueryKey() });
+          invalidateItems();
+          if (msg) toast({ title: msg });
+        },
+        onError: () => toast({ title: "Could not update setting", variant: "destructive" }),
+      },
+    );
 
   const doExport = async () => {
     const r = await exp.refetch();
-    if (!r.data) { toast({ title: "Export failed", variant: "destructive" }); return; }
+    if (!r.data) {
+      toast({ title: "Export failed", variant: "destructive" });
+      return;
+    }
     const blob = new Blob([JSON.stringify(r.data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = `interview-command-centre-${r.data.exportedAt.slice(0, 10)}.json`; a.click();
+    a.href = url;
+    a.download = `interview-command-centre-${r.data.exportedAt.slice(0, 10)}.json`;
+    a.click();
     URL.revokeObjectURL(url);
     toast({ title: "Export downloaded", description: `${r.data.items.length} item(s) included.` });
   };
@@ -70,52 +136,169 @@ export default function SettingsPage() {
   if (isLoading) return <Shell><BackBar title="Settings" /><SkeletonCards n={4} /></Shell>;
   if (isError || !s) return <Shell><BackBar title="Settings" /><ErrorCard onRetry={() => refetch()} /></Shell>;
 
-  const sw = (k: "notificationCaptureEnabled" | "batterySaverEnabled" | "uploadOnMobileData" | "quietHoursEnabled") => (
-    <Switch data-testid={`switch-${k}`} checked={s[k]} onCheckedChange={(v) => patch({ [k]: v })} />
-  );
-  const fix = (label: string, data: AppSettingsUpdate, testId: string) => (
-    <button data-testid={testId} onClick={() => patch(data, `${label} — marked as fixed`)} className="shrink-0 inline-flex items-center gap-1 h-8 px-3 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold active:scale-95 transition"><Wrench className="h-3.5 w-3.5" /> Fix</button>
-  );
+  const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(" ") || user?.email || "Signed-in account";
   const chev = <ChevronRight className="h-5 w-5 text-muted-foreground" />;
 
   return (
     <Shell>
       <BackBar title="Settings" />
       <div className="px-4 space-y-6 mt-1">
-        <Group title="Notification capture" delay={0}>
-          <Row icon={<BellRing className="h-5 w-5" />} title="Capture priority notifications" sub="Gmail, LinkedIn, Indeed, Internshala, WhatsApp" trailing={sw("notificationCaptureEnabled")} />
-          <Row icon={<Battery className="h-5 w-5" />} title="Battery" sub={<Observed v={s.batteryStatus} />} tone="teal" />
-          <Row icon={<BatteryCharging className="h-5 w-5" />} title="Battery saver" sub="Pause capture when the battery is low" trailing={sw("batterySaverEnabled")} />
-          <Row icon={<Signal className="h-5 w-5" />} title="Upload on mobile data" trailing={sw("uploadOnMobileData")} />
-          <Row icon={<Moon className="h-5 w-5" />} title="Quiet hours" sub={`${s.quietHoursStart || "11:00 PM"} – ${s.quietHoursEnd || "7:00 AM"}`} trailing={sw("quietHoursEnabled")} />
+        <Group title="Account" delay={0}>
+          <div className="flex items-center gap-3.5 px-4 py-4" data-testid="section-account">
+            {user?.profileImageUrl ? (
+              <img
+                src={user.profileImageUrl}
+                alt={displayName}
+                className="h-11 w-11 rounded-full object-cover border border-border shrink-0"
+              />
+            ) : (
+              <span className="h-11 w-11 rounded-full bg-secondary text-primary grid place-items-center shrink-0">
+                <User className="h-5 w-5" />
+              </span>
+            )}
+            <div className="flex-1 min-w-0">
+              <p className="text-[15px] font-semibold truncate" data-testid="text-account-name">{displayName}</p>
+              {user?.email && (
+                <p className="text-xs text-muted-foreground truncate" data-testid="text-account-email">{user.email}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              data-testid="button-sign-out"
+              onClick={logout}
+              className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border bg-card text-sm font-semibold hover:bg-secondary transition active:scale-95"
+            >
+              <LogOut className="h-4 w-4 text-muted-foreground" /> Sign out
+            </button>
+          </div>
         </Group>
 
-        <Group title="Health" delay={60}>
-          <Row icon={<ShieldCheck className="h-5 w-5" />} title="Notification Access" sub={<Observed v={s.notificationAccessStatus} />} trailing={s.notificationAccessStatus && s.notificationAccessStatus !== "granted" ? fix("Notification Access", { notificationAccessStatus: "granted" }, "button-fix-access") : undefined} />
-          <Row icon={<Gauge className="h-5 w-5" />} title="Battery optimisation" sub={<Observed v={s.batteryOptimizationState} />} trailing={s.batteryOptimizationState && s.batteryOptimizationState !== "unrestricted" ? fix("Battery optimisation", { batteryOptimizationState: "unrestricted" }, "button-fix-battery") : undefined} />
-          <Row icon={<Plug className="h-5 w-5" />} title="Listener connection" sub={<Observed v={s.listenerConnectionState} />} trailing={s.listenerConnectionState && s.listenerConnectionState !== "connected" ? fix("Listener", { listenerConnectionState: "connected" }, "button-fix-listener") : undefined} />
+        <Group title="Notifications & reminders" delay={50}>
+          <Row
+            icon={<BellRing className="h-5 w-5" />}
+            title="Upcoming reminders"
+            sub="Show reminder strips on timeline cards before events and deadlines"
+            trailing={
+              <Switch
+                data-testid="switch-remindersEnabled"
+                checked={s.remindersEnabled}
+                onCheckedChange={(v) => patch({ remindersEnabled: v }, v ? "Reminders enabled" : "Reminders paused")}
+              />
+            }
+          />
+          <Row
+            icon={<Clock className="h-5 w-5" />}
+            title="Reminder timing"
+            sub="How far ahead to highlight upcoming interviews and deadlines"
+            tone="teal"
+            trailing={
+              <select
+                data-testid="select-reminderHoursBefore"
+                disabled={!s.remindersEnabled || update.isPending}
+                value={s.reminderHoursBefore}
+                onChange={(e) => {
+                  const hours = Number(e.target.value);
+                  patch({ reminderHoursBefore: hours }, `Reminder timing set to ${hours === 1 ? "1 hour" : `${hours} hours`} before`);
+                }}
+                className="h-9 rounded-xl bg-secondary/70 border border-border px-2.5 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-50"
+              >
+                {REMINDER_TIMING_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            }
+          />
+          <Row
+            icon={<Moon className="h-5 w-5" />}
+            title="Quiet hours"
+            sub={s.quietHoursEnabled ? `Active from ${s.quietHoursStart} to ${s.quietHoursEnd}` : "Off"}
+            trailing={
+              <Switch
+                data-testid="switch-quietHoursEnabled"
+                checked={s.quietHoursEnabled}
+                onCheckedChange={(v) => patch({ quietHoursEnabled: v }, v ? "Quiet hours enabled" : "Quiet hours turned off")}
+              />
+            }
+          />
+          {s.quietHoursEnabled && (
+            <div className="px-4 py-3.5 bg-secondary/25 flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                Start
+                <input
+                  type="time"
+                  data-testid="input-quietHoursStart"
+                  value={s.quietHoursStart}
+                  onChange={(e) => patch({ quietHoursStart: e.target.value }, "Quiet hours updated")}
+                  className="h-9 rounded-lg bg-card border border-border px-2.5 text-xs font-medium text-foreground"
+                />
+              </label>
+              <label className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                End
+                <input
+                  type="time"
+                  data-testid="input-quietHoursEnd"
+                  value={s.quietHoursEnd}
+                  onChange={(e) => patch({ quietHoursEnd: e.target.value }, "Quiet hours updated")}
+                  className="h-9 rounded-lg bg-card border border-border px-2.5 text-xs font-medium text-foreground"
+                />
+              </label>
+            </div>
+          )}
         </Group>
 
-        <Group title="Help" delay={120}>
-          <button data-testid="button-why-imported" onClick={() => setWhy(true)} className="w-full text-left hover:bg-secondary/40 transition"><Row icon={<HelpCircle className="h-5 w-5" />} title="Why was this imported?" trailing={chev} /></button>
-          <Link href="/onboarding" data-testid="link-onboarding" className="block hover:bg-secondary/40 transition"><Row icon={<Compass className="h-5 w-5" />} title="First-run setup guide" sub={s.onboardingCompleted ? `Completed${s.onboardingMode ? ` · ${s.onboardingMode}` : ""}` : "Not finished"} trailing={chev} /></Link>
-        </Group>
-
-        <Group title="Your data" delay={180}>
-          <button data-testid="button-export" onClick={doExport} disabled={exp.isFetching} className="w-full text-left hover:bg-secondary/40 transition"><Row icon={<Download className="h-5 w-5" />} title="Export data" sub="Download everything as JSON" tone="teal" trailing={exp.isFetching ? <Loader2 className="h-4 w-4 animate-spin" /> : chev} /></button>
+        <Group title="Your data" delay={100}>
+          <button
+            type="button"
+            data-testid="button-export"
+            onClick={doExport}
+            disabled={exp.isFetching}
+            className="w-full text-left hover:bg-secondary/40 transition"
+          >
+            <Row
+              icon={<Download className="h-5 w-5" />}
+              title="Export data"
+              sub="Download all your timeline entries and settings as JSON"
+              tone="teal"
+              trailing={exp.isFetching ? <Loader2 className="h-4 w-4 animate-spin" /> : chev}
+            />
+          </button>
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <button data-testid="button-delete-all" className="w-full text-left hover:bg-destructive/5 transition"><Row icon={<Trash2 className="h-5 w-5" />} title="Delete my data" sub="Removes every item and resets settings" tone="red" /></button>
+              <button type="button" data-testid="button-delete-all" className="w-full text-left hover:bg-destructive/5 transition">
+                <Row
+                  icon={<Trash2 className="h-5 w-5" />}
+                  title="Delete my data"
+                  sub="Permanently removes your timeline items and resets your preferences"
+                  tone="red"
+                />
+              </button>
             </AlertDialogTrigger>
             <AlertDialogContent className="rounded-3xl max-w-[400px]">
               <AlertDialogHeader>
                 <AlertDialogTitle>Delete all your data?</AlertDialogTitle>
-                <AlertDialogDescription>Every item, paste and prep note will be permanently removed. Consider exporting first.</AlertDialogDescription>
+                <AlertDialogDescription>
+                  Every item, pasted invite, and prep note in your account will be permanently removed. Consider exporting first.
+                </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel className="rounded-full">Cancel</AlertDialogCancel>
-                <AlertDialogAction data-testid="button-confirm-delete-all" className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                  onClick={() => wipe.mutate(undefined as never, { onSuccess: () => { invalidateItems(); qc.invalidateQueries({ queryKey: getGetSettingsQueryKey() }); toast({ title: "All data deleted" }); navigate("/"); }, onError: () => toast({ title: "Could not delete", variant: "destructive" }) })}>
+                <AlertDialogAction
+                  data-testid="button-confirm-delete-all"
+                  className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                  onClick={() =>
+                    wipe.mutate(undefined as never, {
+                      onSuccess: () => {
+                        invalidateItems();
+                        qc.invalidateQueries({ queryKey: getGetSettingsQueryKey() });
+                        toast({ title: "All data deleted" });
+                        navigate("/");
+                      },
+                      onError: () => toast({ title: "Could not delete", variant: "destructive" }),
+                    })
+                  }
+                >
                   Delete everything
                 </AlertDialogAction>
               </AlertDialogFooter>
@@ -123,21 +306,31 @@ export default function SettingsPage() {
           </AlertDialog>
         </Group>
 
-        <Group title="AI ingest" delay={240}>
-          <Row icon={<Sparkles className="h-5 w-5" />} tone="grey" title="AI ingest" sub="Not active. Invites are parsed by rules only." trailing={<span data-testid="status-ai-ingest" className="rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground uppercase tracking-wider">{s.aiIngestStatus || "Held"}</span>} />
+        <Group title="About" delay={150}>
+          <button
+            type="button"
+            data-testid="button-why-imported"
+            onClick={() => setWhy(true)}
+            className="w-full text-left hover:bg-secondary/40 transition"
+          >
+            <Row icon={<HelpCircle className="h-5 w-5" />} title="How invite parsing works" trailing={chev} />
+          </button>
         </Group>
-        <p className="text-center text-xs text-muted-foreground pb-4">This app never applies to jobs or writes messages for you.</p>
+
+        <p className="text-center text-xs text-muted-foreground pb-4">
+          This app never applies to jobs, writes messages, or invents missing details.
+        </p>
       </div>
 
       <Dialog open={why} onOpenChange={setWhy}>
         <DialogContent className="rounded-3xl max-w-[400px]">
           <DialogHeader>
-            <DialogTitle className="font-display text-xl">Why was this imported?</DialogTitle>
+            <DialogTitle className="font-display text-xl">How invite parsing works</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm">
-                <p>Items only arrive in two ways: you paste an invite, or a priority-channel notification mentions an interview or assessment.</p>
-                <p>Each item keeps its own reason, shown at the bottom of its detail page, along with the original text verbatim.</p>
-                <p>Nothing is filled in by guesswork. Blank facts stay blank and flagged.</p>
+                <p>Entries are created only when you paste an invite from Gmail, LinkedIn, Indeed, Internshala, or WhatsApp.</p>
+                <p>Each item stores its original paste verbatim alongside extracted excerpts, link candidates, and your prep notes.</p>
+                <p>Anything not stated in the invite stays flagged as Needs confirmation, Missing date, or Missing link until you edit it.</p>
               </div>
             </DialogDescription>
           </DialogHeader>

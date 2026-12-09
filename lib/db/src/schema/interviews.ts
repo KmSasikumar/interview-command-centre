@@ -34,6 +34,7 @@ export interface FieldSourcesRecord {
 
 export const interviewItemsTable = pgTable("interview_items", {
   id: serial("id").primaryKey(),
+  userId: text("user_id").notNull(),
   company: text("company"),
   role: text("role"),
   channel: text("channel"),
