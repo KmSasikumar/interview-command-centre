@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { CalendarCheck2, Loader2, ArrowUpRight, Clock } from "lucide-react";
-import { useListNeedsReviewItems, useUpdateItem, type InterviewItem, type InterviewItemUpdate } from "@workspace/api-client-react";
+import { useListNeedsReviewItems, getListNeedsReviewItemsQueryKey, useUpdateItem, type InterviewItem, type InterviewItemUpdate } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
-import { fromLocalInput, itemDisplayMeta, Shell, BackBar, FlagBadge, Empty, SkeletonCards, ErrorCard, useInvalidateItems } from "@/lib/ui";
+import { useDemo } from "@/lib/demo-context";
+import { fromLocalInput, isDone, itemDisplayMeta, Shell, BackBar, FlagBadge, Empty, SkeletonCards, ErrorCard, useInvalidateItems } from "@/lib/ui";
 
 function ReviewCard({ it, i }: { it: InterviewItem; i: number }) {
   const [company, setCompany] = useState(it.company ?? "");
   const [role, setRole] = useState(it.role ?? "");
   const [event, setEvent] = useState("");
   const [link, setLink] = useState("");
+  const demo = useDemo();
   const update = useUpdateItem();
   const invalidate = useInvalidateItems();
   const { toast } = useToast();
@@ -29,6 +31,11 @@ function ReviewCard({ it, i }: { it: InterviewItem; i: number }) {
     if (event) data.eventTime = fromLocalInput(event);
     if (link.trim()) data.selectedLink = link.trim();
     if (!Object.keys(data).length) return;
+    if (demo.isDemo) {
+      demo.updateItem(it.id, data);
+      toast({ title: "Resolved", description: `${data.company ?? it.company ?? "Entry"} updated.` });
+      return;
+    }
     update.mutate(
       { id: it.id, data },
       {
@@ -122,7 +129,15 @@ function ReviewCard({ it, i }: { it: InterviewItem; i: number }) {
 }
 
 export default function NeedsDate() {
-  const { data, isLoading, isError, refetch } = useListNeedsReviewItems();
+  const demo = useDemo();
+  const query = useListNeedsReviewItems({ query: { enabled: !demo.isDemo, queryKey: getListNeedsReviewItemsQueryKey() } });
+  const demoData = demo.isDemo
+    ? demo.items.filter((it) => !isDone(it.status) && ((it.missingFlags?.length ?? 0) > 0 || (!it.eventTime && !it.deadline)))
+    : undefined;
+  const data = demo.isDemo ? demoData : query.data;
+  const isLoading = demo.isDemo ? false : query.isLoading;
+  const isError = demo.isDemo ? false : query.isError;
+  const refetch = query.refetch;
   return (
     <Shell>
       <BackBar title="Needs a date" />

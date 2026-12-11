@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Settings, ClipboardPaste, CalendarX2, ChevronDown, Bell, BellRing, Clock, Hourglass, Inbox, ShieldCheck, X } from "lucide-react";
-import { useListItems, useUpdateItem, type InterviewItem } from "@workspace/api-client-react";
+import { useListItems, getListItemsQueryKey, useUpdateItem, type InterviewItem } from "@workspace/api-client-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
+import { useDemo } from "@/lib/demo-context";
 import { cn } from "@/lib/utils";
 import { CHANNELS, TYPES, STATUSES, isDone, itemDisplayMeta, fmtDate, countdown, useNow, Chip, FlagBadge, Empty, SkeletonCards, ErrorCard, useInvalidateItems } from "@/lib/ui";
 import { ItemDetailContent } from "@/components/item-detail-panel";
@@ -115,11 +116,26 @@ export default function Timeline() {
   const toastedRemindersRef = useRef<Set<number>>(new Set());
   const now = useNow();
   const { toast } = useToast();
+  const demo = useDemo();
   const invalidate = useInvalidateItems();
   const updateItem = useUpdateItem();
 
   const params = { channel, status, type };
-  const { data: items, isLoading, isError, refetch } = useListItems(params);
+  const query = useListItems(params, { query: { enabled: !demo.isDemo, queryKey: getListItemsQueryKey(params) } });
+  const demoFiltered = useMemo(() => {
+    if (!demo.isDemo) return undefined;
+    return demo.items.filter((it) => {
+      if (channel && it.channel?.toLowerCase() !== channel.toLowerCase()) return false;
+      if (status && it.status.toLowerCase() !== status.toLowerCase()) return false;
+      if (type && it.type?.toLowerCase() !== type.toLowerCase()) return false;
+      return true;
+    });
+  }, [demo.isDemo, demo.items, channel, status, type]);
+
+  const items = demo.isDemo ? demoFiltered : query.data;
+  const isLoading = demo.isDemo ? false : query.isLoading;
+  const isError = demo.isDemo ? false : query.isError;
+  const refetch = query.refetch;
 
   const groups = useMemo(() => {
     const g: Record<Group | "done", InterviewItem[]> = { overdue: [], today: [], future: [], undated: [], done: [] };
@@ -165,6 +181,11 @@ export default function Timeline() {
   }, [activeReminders, toast]);
 
   const dismissReminder = (id: number) => {
+    if (demo.isDemo) {
+      demo.updateItem(id, { dismissReminder: true });
+      toast({ title: "Reminder dismissed", description: "The timeline entry was kept." });
+      return;
+    }
     updateItem.mutate(
       { id, data: { dismissReminder: true } },
       {
@@ -206,7 +227,7 @@ export default function Timeline() {
   let idx = 0;
 
   return (
-    <div className="min-h-[100dvh] w-full bg-background flex flex-col">
+    <div className="flex-1 w-full bg-background flex flex-col">
       <header className="sticky top-0 z-20 w-full border-b border-border/70 bg-background/90 backdrop-blur-md">
         <div className="w-full px-4 lg:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>

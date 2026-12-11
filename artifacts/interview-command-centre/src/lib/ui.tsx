@@ -89,8 +89,8 @@ export function fromLocalInput(v: string) {
 
 export function Shell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
-    <div className="min-h-[100dvh] w-full bg-background">
-      <div className={cn("w-full min-h-[100dvh] relative pb-24 lg:pb-12", !wide && "max-w-3xl mx-auto")}>
+    <div className="flex-1 w-full bg-background">
+      <div className={cn("w-full relative pb-24 lg:pb-12", !wide && "max-w-3xl mx-auto")}>
         {children}
       </div>
     </div>

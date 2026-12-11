@@ -37,6 +37,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { useDemo } from "@/lib/demo-context";
 import { cn } from "@/lib/utils";
 import { Shell, BackBar, SkeletonCards, ErrorCard, useInvalidateItems } from "@/lib/ui";
 
@@ -92,8 +93,13 @@ function Row({
 }
 
 export default function SettingsPage() {
-  const { user, logout } = useAuth();
-  const { data: s, isLoading, isError, refetch } = useGetSettings();
+  const { user, login, logout } = useAuth();
+  const demo = useDemo();
+  const settingsQuery = useGetSettings({ query: { enabled: !demo.isDemo, queryKey: getGetSettingsQueryKey() } });
+  const s = demo.isDemo ? demo.settings : settingsQuery.data;
+  const isLoading = demo.isDemo ? false : settingsQuery.isLoading;
+  const isError = demo.isDemo ? false : settingsQuery.isError;
+  const refetch = settingsQuery.refetch;
   const update = useUpdateSettings();
   const qc = useQueryClient();
   const { toast } = useToast();
@@ -103,7 +109,12 @@ export default function SettingsPage() {
   const exp = useExportData({ query: { enabled: false, queryKey: getExportDataQueryKey() } });
   const wipe = useDeleteAllData();
 
-  const patch = (data: AppSettingsUpdate, msg?: string) =>
+  const patch = (data: AppSettingsUpdate, msg?: string) => {
+    if (demo.isDemo) {
+      demo.updateSettings(data);
+      if (msg) toast({ title: msg });
+      return;
+    }
     update.mutate(
       { data },
       {
@@ -116,27 +127,30 @@ export default function SettingsPage() {
         onError: () => toast({ title: "Could not update setting", variant: "destructive" }),
       },
     );
+  };
 
   const doExport = async () => {
-    const r = await exp.refetch();
-    if (!r.data) {
+    const payload = demo.isDemo ? demo.exportDemoData() : (await exp.refetch()).data;
+    if (!payload) {
       toast({ title: "Export failed", variant: "destructive" });
       return;
     }
-    const blob = new Blob([JSON.stringify(r.data, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `interview-command-centre-${r.data.exportedAt.slice(0, 10)}.json`;
+    a.download = `interview-command-centre-${payload.exportedAt.slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    toast({ title: "Export downloaded", description: `${r.data.items.length} item(s) included.` });
+    toast({ title: "Export downloaded", description: `${payload.items.length} item(s) included.` });
   };
 
   if (isLoading) return <Shell><BackBar title="Settings" /><SkeletonCards n={4} /></Shell>;
   if (isError || !s) return <Shell><BackBar title="Settings" /><ErrorCard onRetry={() => refetch()} /></Shell>;
 
-  const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(" ") || user?.email || "Signed-in account";
+  const displayName = demo.isDemo
+    ? "Guest demo session"
+    : [user?.firstName, user?.lastName].filter(Boolean).join(" ") || user?.email || "Signed-in account";
   const chev = <ChevronRight className="h-5 w-5 text-muted-foreground" />;
 
   return (
@@ -158,18 +172,33 @@ export default function SettingsPage() {
             )}
             <div className="flex-1 min-w-0">
               <p className="text-[15px] font-semibold truncate" data-testid="text-account-name">{displayName}</p>
-              {user?.email && (
-                <p className="text-xs text-muted-foreground truncate" data-testid="text-account-email">{user.email}</p>
+              {demo.isDemo ? (
+                <p className="text-xs text-muted-foreground truncate">Sample data only — sign in to save privately</p>
+              ) : (
+                user?.email && (
+                  <p className="text-xs text-muted-foreground truncate" data-testid="text-account-email">{user.email}</p>
+                )
               )}
             </div>
-            <button
-              type="button"
-              data-testid="button-sign-out"
-              onClick={logout}
-              className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border bg-card text-sm font-semibold hover:bg-secondary transition active:scale-95"
-            >
-              <LogOut className="h-4 w-4 text-muted-foreground" /> Sign out
-            </button>
+            {demo.isDemo ? (
+              <button
+                type="button"
+                data-testid="button-sign-in-from-settings"
+                onClick={login}
+                className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-95 transition active:scale-95"
+              >
+                Sign in
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-testid="button-sign-out"
+                onClick={logout}
+                className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border bg-card text-sm font-semibold hover:bg-secondary transition active:scale-95"
+              >
+                <LogOut className="h-4 w-4 text-muted-foreground" /> Sign out
+              </button>
+            )}
           </div>
         </Group>
 
@@ -287,7 +316,13 @@ export default function SettingsPage() {
                 <AlertDialogAction
                   data-testid="button-confirm-delete-all"
                   className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                  onClick={() =>
+                  onClick={() => {
+                    if (demo.isDemo) {
+                      demo.resetDemoData();
+                      toast({ title: "Demo data reset" });
+                      navigate("/");
+                      return;
+                    }
                     wipe.mutate(undefined as never, {
                       onSuccess: () => {
                         invalidateItems();
@@ -296,10 +331,10 @@ export default function SettingsPage() {
                         navigate("/");
                       },
                       onError: () => toast({ title: "Could not delete", variant: "destructive" }),
-                    })
-                  }
+                    });
+                  }}
                 >
-                  Delete everything
+                  {demo.isDemo ? "Reset demo data" : "Delete everything"}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

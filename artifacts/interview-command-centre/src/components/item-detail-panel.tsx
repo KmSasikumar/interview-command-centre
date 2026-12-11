@@ -6,6 +6,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { useDemo } from "@/lib/demo-context";
 import { cn } from "@/lib/utils";
 import { CHANNELS, TYPES, STATUSES, isDone, itemDisplayMeta, toLocalInput, fromLocalInput, FlagBadge, SourceTag, SkeletonCards, ErrorCard, useInvalidateItems } from "@/lib/ui";
 
@@ -15,8 +16,13 @@ const inputCls = "w-full h-11 rounded-xl bg-secondary/50 px-3 text-[15px] outlin
 
 export function ItemDetailContent({ id, onDeleted, embedded = false }: { id: number; onDeleted?: () => void; embedded?: boolean }) {
   const { toast } = useToast();
+  const demo = useDemo();
   const invalidate = useInvalidateItems();
-  const { data: item, isLoading, isError, refetch } = useGetItem(id, { query: { enabled: !!id, queryKey: getGetItemQueryKey(id) } });
+  const query = useGetItem(id, { query: { enabled: !!id && !demo.isDemo, queryKey: getGetItemQueryKey(id) } });
+  const item = demo.isDemo ? demo.items.find((it) => it.id === id) : query.data;
+  const isLoading = demo.isDemo ? false : query.isLoading;
+  const isError = demo.isDemo ? !item : query.isError;
+  const refetch = query.refetch;
   const update = useUpdateItem();
   const del = useDeleteItem();
   const [form, setForm] = useState<Form | null>(null);
@@ -44,7 +50,14 @@ export function ItemDetailContent({ id, onDeleted, embedded = false }: { id: num
     }
   }, [item]);
 
-  const send = (data: InterviewItemUpdate, msg: string) =>
+  const send = (data: InterviewItemUpdate, msg: string) => {
+    if (demo.isDemo) {
+      demo.updateItem(id, data);
+      toast({ title: msg });
+      setSavedFlash(true);
+      setTimeout(() => setSavedFlash(false), 1400);
+      return;
+    }
     update.mutate({ id, data }, {
       onSuccess: () => {
         invalidate(id);
@@ -54,6 +67,7 @@ export function ItemDetailContent({ id, onDeleted, embedded = false }: { id: num
       },
       onError: () => toast({ title: "Could not save", description: "Your edits are still on screen.", variant: "destructive" }),
     });
+  };
 
   const saveFields = () => {
     if (!form || !item) return;
@@ -292,7 +306,13 @@ export function ItemDetailContent({ id, onDeleted, embedded = false }: { id: num
             <AlertDialogAction
               data-testid="button-confirm-delete"
               className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={() =>
+              onClick={() => {
+                if (demo.isDemo) {
+                  demo.deleteItem(id);
+                  toast({ title: "Item deleted" });
+                  onDeleted?.();
+                  return;
+                }
                 del.mutate(
                   { id },
                   {
@@ -303,8 +323,8 @@ export function ItemDetailContent({ id, onDeleted, embedded = false }: { id: num
                     },
                     onError: () => toast({ title: "Could not delete", variant: "destructive" }),
                   },
-                )
-              }
+                );
+              }}
             >
               Delete
             </AlertDialogAction>

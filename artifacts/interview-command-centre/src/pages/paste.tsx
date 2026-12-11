@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { useCreateItemFromPaste } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
+import { useDemo } from "@/lib/demo-context";
 import { CHANNELS, Shell, BackBar, Chip, useInvalidateItems } from "@/lib/ui";
 
 export default function Paste() {
@@ -10,11 +11,21 @@ export default function Paste() {
   const [channel, setChannel] = useState<string | null>(null);
   const [, navigate] = useLocation();
   const { toast } = useToast();
+  const demo = useDemo();
   const invalidate = useInvalidateItems();
   const create = useCreateItemFromPaste();
 
   const save = () => {
     if (!raw.trim()) return;
+    if (demo.isDemo) {
+      const item = demo.createItemFromPaste(raw, channel);
+      toast({
+        title: "Saved to demo timeline",
+        description: item.missingFlags.length ? `${item.missingFlags.length} fact(s) flagged as missing.` : "All key facts found.",
+      });
+      navigate(`/items/${item.id}`);
+      return;
+    }
     create.mutate(
       { data: { rawInvite: raw, channel } },
       {
