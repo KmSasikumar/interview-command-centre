@@ -102,3 +102,9 @@ Submit 28 Dec if possible (deadline 29 Dec).
 - **Design gate MET — owner signed off 8 Dec 2026 (main chat).** The owner approved the scored picks from a 6-LLM consultation (Dot, Gemini 2.5 Flash, Qwen3-30B, gpt-oss-120b, DeepSeek V4.1 Flash, Kiro Claude Opus 5.5): Timeline Stage 2 global API order, check-in in-app only, Back to Timeline, illustrate Friday 3 PM, all 10 fixes confirmed with the Needs-a-date wording aligned. All 10 boxes ticked. [Owner sign-off](../design/day-6-owner-decisions.md) · [8 Dec gate status](../design/day-6-gate-status-8dec.md)
 - **Stage 3 unblocked.** Next: backend live on Railway with SQLite on a persistent volume + restart test, then app shell and Timeline. Two design artifacts owed alongside Build: Timeline grouping redraw, Friday 3 PM three-state illustration.
 - **Verification.** Docs-only sign-off edit (4 files). No SVG, PNG or code changed. No `package.json` or npm test suite exists, so no tests were run.
+
+## 14 Dec — Stage 3 Build
+
+- **Owner-approved build started.** Implemented the six-screen manual paste workflow, deterministic parser, SQLite evidence and notes, chronological timeline, missing-fact review, in-app reminders and check-in, export and typed deletion. [Build guide](../stage-3-build.md)
+- **Verification.** Installed from local npm cache and confirmed clean offline installation from the lockfile. All 17 tests passed with isolated data. Backend TypeScript and frontend production builds passed. A jsdom smoke check covered onboarding through deletion. Live port and Chromium checks were blocked by the sandbox.
+- **Session record.** GPT-6, Codex CLI 0.164.0-alpha.9. Exact model identifier unavailable. No commit or push.
