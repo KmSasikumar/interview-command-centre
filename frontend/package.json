@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test --test-isolation=none test.ts",
+    "test": "node --test --test-isolation=none test.ts model.test.ts",
     "build": "tsc && vite build"
   },
   "dependencies": {

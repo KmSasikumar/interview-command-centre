@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch server.ts",
-    "test": "node --test --test-isolation=none test.ts",
+    "test": "node --test --test-isolation=none test.ts parser.test.ts api.test.ts",
     "build": "tsc",
     "start": "node dist/server.js"
   },
